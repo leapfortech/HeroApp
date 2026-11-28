@@ -26,17 +26,9 @@ public class ProfileDisplayAction : MonoBehaviour
     Text txtName = null;
     [SerializeField]
     Text txtBirthDate = null;
-    [SerializeField]
-    Text txtBirthPlace = null;
-    [SerializeField]
-    Text txtAddress = null;
 
     [SerializeField]
     Button btnDelete = null;
-
-    [Title("Data")]
-    [SerializeField]
-    ValueList vllCountry = null;
 
     [Title("Pages")]
     [SerializeField]
@@ -56,8 +48,6 @@ public class ProfileDisplayAction : MonoBehaviour
             txtAliass[i].Clear();
         txtName.Clear();
         txtBirthDate.Clear();
-        txtBirthPlace.Clear();
-        txtAddress.Clear();
     }
 
     public void ChangeToStartPage()
@@ -92,16 +82,6 @@ public class ProfileDisplayAction : MonoBehaviour
 
         txtName.TextValue = isNameEmpty ? "Sin nombre" : identity.FirstName1 + " " + identity.LastName1;
         txtBirthDate.TextValue = isBirthDateEmpty ? "Sin fecha de nacimiento" : identity.BirthDate.ToString("dd/MM/yyyy");
-        txtBirthPlace.TextValue = isBirthPlaceEmpty ? "Sin lugar de nacimiento" : "De " + vllCountry.FindRecordCellString(identity.BirthCountryId, "Name");
-
-        // Address
-        bool isAddressEmpty = true;
-        Address address = StateManager.Instance.Address;
-
-        if (address != null)
-            isAddressEmpty = address.CountryId == -1;
-
-        txtAddress.TextValue = isAddressEmpty ? "Sin ubicación actual" : "En " + vllCountry.FindRecordCellString(address.CountryId, "Name");
 
         //Portrait
         Sprite sprite = StateManager.Instance.Portrait;
