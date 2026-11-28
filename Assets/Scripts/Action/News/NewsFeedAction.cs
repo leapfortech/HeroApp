@@ -20,19 +20,21 @@ public class NewsFeedAction : MonoBehaviour
     [SerializeField]
     int feedCount = 20;
     [SerializeField]
-    Text txtLocality = null;
-
-    [Title("Loop")]
-    [SerializeField]
     LoopScroller loopFeed = null;
     [SerializeField]
     GameObject txtEmpty;
     [SerializeField]
     float smoothReload = 1f;
 
-    //[Title("Plaint")]
-    //[SerializeField]
-    //ComboAdapter cmbPlaintType = null;
+    [Title("Locality")]
+    [SerializeField]
+    Text txtLocality = null;
+    [SerializeField]
+    Toggle tglInterest = null;
+    [SerializeField]
+    Toggle tglLocal = null;
+    [SerializeField]
+    Button btnLocal = null;
 
     [Title("Data")]
     [SerializeField]
@@ -71,6 +73,11 @@ public class NewsFeedAction : MonoBehaviour
         newsService = GetComponent<NewsService>();
     }
 
+    private void Start()
+    {
+        btnLocal.AddAction(CheckLocal);
+    }
+
     public bool SetMustReset()
     {
         MustReset = true;
@@ -101,6 +108,13 @@ public class NewsFeedAction : MonoBehaviour
             txtLocality.TextValue = StateManager.Instance.InterestLocality.StateId == -1 ? vllCountry.FindRecordCellString(StateManager.Instance.InterestLocality.CountryId, 0) :
                                                                                            vllState.FindRecordCellString(StateManager.Instance.InterestLocality.StateId, 1);
 
+        if (tglInterest != null)
+            tglInterest.Title = StateManager.Instance.InterestLocality.StateId == -1 ? vllCountry.FindRecordCellString(StateManager.Instance.InterestLocality.CountryId, 0) :
+                                                                                       vllState.FindRecordCellString(StateManager.Instance.InterestLocality.StateId, 1);
+        if (tglLocal != null)
+            tglLocal.Title = StateManager.Instance.InterestLocality.StateId == -1 ? vllCountry.FindRecordCellString(StateManager.Instance.InterestLocality.CountryId, 0) :
+                                                                                    vllState.FindRecordCellString(StateManager.Instance.InterestLocality.StateId, 1);
+
         if (!MustReset && !force)
             return;
 
@@ -114,10 +128,15 @@ public class NewsFeedAction : MonoBehaviour
         MustReset = false;
     }
 
-    //public void ReloadPosts(bool force)
-    //{
-    //    GetPosts(firstPostIdx, new NewsUserData(firstPostId, DateTime.UtcNow), 3);
-    //}
+    public void CheckLocal()
+    {
+        if (!tglLocal.Checked)
+        {
+            tglLocal.Click();
+            return;
+        }
+        Debug.Log("ChangeLocal");
+    }
 
     public void GetPosts(int startLoopIdx, object userData, int direction)
     {
@@ -414,28 +433,6 @@ public class NewsFeedAction : MonoBehaviour
 
         loopFeed.RefreshVisibleValues();
     }
-
-    // Plaint
-
-    //public void DisplayPlaintTypes()
-    //{
-    //    cmbPlaintType.Combo.Click();
-    //}
-
-    //public void ApplyPlaint()
-    //{
-    //    ScreenDialog.Instance.Display();
-
-    //    long plaintTypeId = cmbPlaintType.GetSelectedId();
-
-    //    PostPlaint postPlaint = new PostPlaint(plaintTypeId, ((FeedUserData)loopFeed[selectedIdx].UserData).PostId, StateManager.Instance.AppUser.Id);
-    //    //radioService.RegisterPostPlaint(postPlaint);
-    //}
-
-    //public void PlaintRegistered()
-    //{
-    //    ChoiceDialog.Instance.Info("Reporte", "Reporte registrado exitosamente.");
-    //}
 
     // Errors
 
