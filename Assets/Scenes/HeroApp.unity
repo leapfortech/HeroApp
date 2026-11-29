@@ -13572,7 +13572,7 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 8107087666988465745, guid: 0763d43de201734448774eecf14d872a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1221617743}
+      addedObject: {fileID: 1221617745}
   m_SourcePrefab: {fileID: 100100000, guid: 0763d43de201734448774eecf14d872a, type: 3}
 --- !u!224 &44741724 stripped
 RectTransform:
@@ -41478,6 +41478,7 @@ Transform:
   - {fileID: 895344086}
   - {fileID: 689180929}
   - {fileID: 1569590729}
+  - {fileID: 1392780811}
   m_Father: {fileID: 1077667752}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &136906430
@@ -52256,6 +52257,146 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d392393e55a6dce4bb3ac699805cba72, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &168498975
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 168498976}
+  - component: {fileID: 168498977}
+  m_Layer: 0
+  m_Name: DtmObdCurrentLocality
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!4 &168498976
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 168498975}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1376147685}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &168498977
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 168498975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 487f5b9686e8f7f42a33c6f43e612d28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Leap.Data.Mapper::Leap.Data.Mapper.DataMapper
+  dataMapping:
+    dataMapType: 3
+    dataBuiltInTarget: <None>
+    dataClassTarget: {fileID: 11400000, guid: c3f98692ae1637845b10e644fac84777, type: 2}
+    dataBuildInMap:
+      rid: -2
+    dataClassMap:
+      rid: 6444589722045251909
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 6444589722045251909
+      type: {class: DataClassMap, ns: Leap.Data.Mapper, asm: Leap.Data.Mapper}
+      data:
+        dataClass: {fileID: 11400000, guid: c3f98692ae1637845b10e644fac84777, type: 2}
+        dataFieldValues:
+        - FieldName: Id
+          FieldTypeName: System.Int64
+          dataSourceType: 0
+          dataFieldSource:
+            rid: -2
+          ItemIdx: -1
+        - FieldName: AppUserId
+          FieldTypeName: System.Int64
+          dataSourceType: 0
+          dataFieldSource:
+            rid: -2
+          ItemIdx: -1
+        - FieldName: LocalityType
+          FieldTypeName: System.Int32
+          dataSourceType: 0
+          dataFieldSource:
+            rid: -2
+          ItemIdx: -1
+        - FieldName: CountryId
+          FieldTypeName: System.Int64
+          dataSourceType: 1
+          dataFieldSource:
+            rid: 6444589722045251910
+          ItemIdx: -1
+        - FieldName: StateId
+          FieldTypeName: System.Int64
+          dataSourceType: 1
+          dataFieldSource:
+            rid: 6444589722045251911
+          ItemIdx: -1
+        - FieldName: CityId
+          FieldTypeName: System.Int64
+          dataSourceType: 1
+          dataFieldSource:
+            rid: 6444589722045251912
+          ItemIdx: -1
+        - FieldName: Status
+          FieldTypeName: System.Int32
+          dataSourceType: 0
+          dataFieldSource:
+            rid: -2
+          ItemIdx: -1
+    - rid: 6444589722045251910
+      type: {class: DataFieldElement, ns: Leap.Data.Mapper, asm: Leap.Data.Mapper}
+      data:
+        dataFieldValue:
+          FieldName: CountryId
+          FieldTypeName: System.Int64
+          dataSourceType: 1
+          dataFieldSource:
+            rid: 6444589722045251910
+          ItemIdx: -1
+        NeedsItem: 0
+        elementValue: {fileID: 1409542211}
+    - rid: 6444589722045251911
+      type: {class: DataFieldElement, ns: Leap.Data.Mapper, asm: Leap.Data.Mapper}
+      data:
+        dataFieldValue:
+          FieldName: StateId
+          FieldTypeName: System.Int64
+          dataSourceType: 1
+          dataFieldSource:
+            rid: 6444589722045251911
+          ItemIdx: -1
+        NeedsItem: 0
+        elementValue: {fileID: 1704767020}
+    - rid: 6444589722045251912
+      type: {class: DataFieldElement, ns: Leap.Data.Mapper, asm: Leap.Data.Mapper}
+      data:
+        dataFieldValue:
+          FieldName: CityId
+          FieldTypeName: System.Int64
+          dataSourceType: 1
+          dataFieldSource:
+            rid: 6444589722045251912
+          ItemIdx: -1
+        NeedsItem: 0
+        elementValue: {fileID: 840176325}
 --- !u!1 &169911776
 GameObject:
   m_ObjectHideFlags: 0
@@ -261472,6 +261613,17 @@ MonoBehaviour:
       DisplayIndex: 0
       DisplayLength: 0
       DisplayCut: 
+--- !u!114 &840176325 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2755053623149859425, guid: 0709c4701d5a65449a85c117d5244fa7, type: 3}
+  m_PrefabInstance: {fileID: 840176321}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 840176322}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b14280a672c674c44be45a13c1955b1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &840302661
 GameObject:
   m_ObjectHideFlags: 0
@@ -303304,7 +303456,7 @@ PrefabInstance:
       objectReference: {fileID: -3105111878818088225, guid: d081affdbd93f6340a8d6e087488ada4, type: 2}
     - target: {fileID: 8436609822253491789, guid: 4d49b8c4c5643ec4c847b0a5998e867c, type: 3}
       propertyPath: m_fontColor32.rgba
-      value: 4278190080
+      value: 4279176975
       objectReference: {fileID: 0}
     - target: {fileID: 8436609823093871507, guid: 4d49b8c4c5643ec4c847b0a5998e867c, type: 3}
       propertyPath: m_SizeDelta.x
@@ -303324,15 +303476,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8436609823093871509, guid: 4d49b8c4c5643ec4c847b0a5998e867c, type: 3}
       propertyPath: m_Color.b
-      value: 0.9843137
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8436609823093871509, guid: 4d49b8c4c5643ec4c847b0a5998e867c, type: 3}
       propertyPath: m_Color.g
-      value: 0.9843137
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8436609823093871509, guid: 4d49b8c4c5643ec4c847b0a5998e867c, type: 3}
       propertyPath: m_Color.r
-      value: 0.9843137
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8436609823093871509, guid: 4d49b8c4c5643ec4c847b0a5998e867c, type: 3}
       propertyPath: m_OutlineWidth
@@ -303340,15 +303492,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8436609823093871509, guid: 4d49b8c4c5643ec4c847b0a5998e867c, type: 3}
       propertyPath: m_OutlineColor.b
-      value: 0.44705883
+      value: 0.34509805
       objectReference: {fileID: 0}
     - target: {fileID: 8436609823093871509, guid: 4d49b8c4c5643ec4c847b0a5998e867c, type: 3}
       propertyPath: m_OutlineColor.g
-      value: 0.2901961
+      value: 0.22352941
       objectReference: {fileID: 0}
     - target: {fileID: 8436609823093871509, guid: 4d49b8c4c5643ec4c847b0a5998e867c, type: 3}
       propertyPath: m_OutlineColor.r
-      value: 0.003921569
+      value: 0.007843138
       objectReference: {fileID: 0}
     - target: {fileID: 8436609823093871509, guid: 4d49b8c4c5643ec4c847b0a5998e867c, type: 3}
       propertyPath: m_Circle.m_Radius
@@ -389120,7 +389272,7 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8107087666988465745, guid: 0763d43de201734448774eecf14d872a, type: 3}
   m_PrefabInstance: {fileID: 44741722}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1221617743
+--- !u!114 &1221617745
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -389129,13 +389281,24 @@ MonoBehaviour:
   m_GameObject: {fileID: 1221617742}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7ffce66f0ecd4f142bebf790d4931522, type: 3}
+  m_Script: {fileID: 11500000, guid: 253d4b33760e2f548b0c67bd0148b4f7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Leap.UI.Page::Leap.UI.Page.PageAction
-  nextPage: {fileID: 1622787960}
+  m_EditorClassIdentifier: Leap.UI.Elements::ButtonAction
   actions:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1239130308}
+        m_TargetAssemblyTypeName: OnboardingAction, Assembly-CSharp
+        m_MethodName: NextPage
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1001 &1222438058
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -394716,6 +394879,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67c4e7f4c7cdd9740bde3c508f265c6d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OnboardingAction
+  elementValues:
+  - {fileID: 1409542211}
+  - {fileID: 1704767020}
+  - {fileID: 840176325}
   txtAliass:
   - {fileID: 329237550}
   - {fileID: 1277453513}
@@ -394726,15 +394893,16 @@ MonoBehaviour:
   imgPortrait: {fileID: 387890525}
   imgPortraitDone: {fileID: 1456495183}
   dtmIdentity: {fileID: 1070796860}
+  dtmObdInterestLocality: {fileID: 1392780812}
+  dtmObdCurrentLocality: {fileID: 168498977}
   vllCountry: {fileID: 11400000, guid: a390f8e6d897ce940a78fc1a332944dd, type: 2}
   btnRegister: {fileID: 99334785}
   btnExit: {fileID: 585652933}
-  pagStart: {fileID: 661538846}
+  pagInterestLocality: {fileID: 1622787960}
   pagDone: {fileID: 1106767706}
   pagExit: {fileID: 544656178}
   exitMessage: "Si sales ahora no se guardar\xE1 tu perfil, recuerda que puedes hacerlo
     luego si lo deseas desde el men\xFA."
-  emptyMessage: "No has ingresado ninguna informaci\xF3n."
   minorError: No se permite el registro de menores de edad.
 --- !u!1 &1239475485
 GameObject:
@@ -439592,6 +439760,7 @@ Transform:
   - {fileID: 895222973}
   - {fileID: 1011247142}
   - {fileID: 1232029060}
+  - {fileID: 168498976}
   m_Father: {fileID: 1077667752}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!224 &1376218758 stripped
@@ -445895,6 +446064,146 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 1094026821316255048, guid: d5bb5bc0816271d45b0f9e58d2c41ec1, type: 3}
   m_PrefabInstance: {fileID: 1392746846}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1392780810
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1392780811}
+  - component: {fileID: 1392780812}
+  m_Layer: 0
+  m_Name: DtmObdInterestLocality
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!4 &1392780811
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1392780810}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 136487711}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1392780812
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1392780810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 487f5b9686e8f7f42a33c6f43e612d28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Leap.Data.Mapper::Leap.Data.Mapper.DataMapper
+  dataMapping:
+    dataMapType: 3
+    dataBuiltInTarget: <None>
+    dataClassTarget: {fileID: 11400000, guid: c3f98692ae1637845b10e644fac84777, type: 2}
+    dataBuildInMap:
+      rid: -2
+    dataClassMap:
+      rid: 6444589722045251909
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 6444589722045251909
+      type: {class: DataClassMap, ns: Leap.Data.Mapper, asm: Leap.Data.Mapper}
+      data:
+        dataClass: {fileID: 11400000, guid: c3f98692ae1637845b10e644fac84777, type: 2}
+        dataFieldValues:
+        - FieldName: Id
+          FieldTypeName: System.Int64
+          dataSourceType: 0
+          dataFieldSource:
+            rid: -2
+          ItemIdx: -1
+        - FieldName: AppUserId
+          FieldTypeName: System.Int64
+          dataSourceType: 0
+          dataFieldSource:
+            rid: -2
+          ItemIdx: -1
+        - FieldName: LocalityType
+          FieldTypeName: System.Int32
+          dataSourceType: 0
+          dataFieldSource:
+            rid: -2
+          ItemIdx: -1
+        - FieldName: CountryId
+          FieldTypeName: System.Int64
+          dataSourceType: 1
+          dataFieldSource:
+            rid: 6444589722045251910
+          ItemIdx: -1
+        - FieldName: StateId
+          FieldTypeName: System.Int64
+          dataSourceType: 1
+          dataFieldSource:
+            rid: 6444589722045251911
+          ItemIdx: -1
+        - FieldName: CityId
+          FieldTypeName: System.Int64
+          dataSourceType: 1
+          dataFieldSource:
+            rid: 6444589722045251912
+          ItemIdx: -1
+        - FieldName: Status
+          FieldTypeName: System.Int32
+          dataSourceType: 0
+          dataFieldSource:
+            rid: -2
+          ItemIdx: -1
+    - rid: 6444589722045251910
+      type: {class: DataFieldElement, ns: Leap.Data.Mapper, asm: Leap.Data.Mapper}
+      data:
+        dataFieldValue:
+          FieldName: CountryId
+          FieldTypeName: System.Int64
+          dataSourceType: 1
+          dataFieldSource:
+            rid: 6444589722045251910
+          ItemIdx: -1
+        NeedsItem: 0
+        elementValue: {fileID: 429543978}
+    - rid: 6444589722045251911
+      type: {class: DataFieldElement, ns: Leap.Data.Mapper, asm: Leap.Data.Mapper}
+      data:
+        dataFieldValue:
+          FieldName: StateId
+          FieldTypeName: System.Int64
+          dataSourceType: 1
+          dataFieldSource:
+            rid: 6444589722045251911
+          ItemIdx: -1
+        NeedsItem: 0
+        elementValue: {fileID: 1427733266}
+    - rid: 6444589722045251912
+      type: {class: DataFieldElement, ns: Leap.Data.Mapper, asm: Leap.Data.Mapper}
+      data:
+        dataFieldValue:
+          FieldName: CityId
+          FieldTypeName: System.Int64
+          dataSourceType: 1
+          dataFieldSource:
+            rid: 6444589722045251912
+          ItemIdx: -1
+        NeedsItem: 0
+        elementValue: {fileID: 480449467}
 --- !u!1001 &1393507747
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -450674,6 +450983,17 @@ MonoBehaviour:
       DisplayIndex: 0
       DisplayLength: 0
       DisplayCut: 
+--- !u!114 &1409542211 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2755053623149859425, guid: 0709c4701d5a65449a85c117d5244fa7, type: 3}
+  m_PrefabInstance: {fileID: 1409542207}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1409542208}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b14280a672c674c44be45a13c1955b1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1410009652
 GameObject:
   m_ObjectHideFlags: 0
@@ -549216,6 +549536,17 @@ MonoBehaviour:
       DisplayIndex: 0
       DisplayLength: 0
       DisplayCut: 
+--- !u!114 &1704767020 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2755053623149859425, guid: 0709c4701d5a65449a85c117d5244fa7, type: 3}
+  m_PrefabInstance: {fileID: 1704767016}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1704767017}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b14280a672c674c44be45a13c1955b1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1704879842
 PrefabInstance:
   m_ObjectHideFlags: 0
