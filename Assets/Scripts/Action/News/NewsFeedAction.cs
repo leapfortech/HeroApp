@@ -27,8 +27,8 @@ public class NewsFeedAction : MonoBehaviour
     float smoothReload = 1f;
 
     [Title("Locality")]
-    [SerializeField]
-    Text txtLocality = null;
+    //[SerializeField]
+    //Text txtLocality = null;
     [SerializeField]
     Toggle tglInterest = null;
     [SerializeField]
@@ -104,16 +104,16 @@ public class NewsFeedAction : MonoBehaviour
 
     public void ResetPosts(bool force)
     {
-        if (txtLocality != null)
-            txtLocality.TextValue = StateManager.Instance.InterestLocality.StateId == -1 ? vllCountry.FindRecordCellString(StateManager.Instance.InterestLocality.CountryId, 0) :
-                                                                                           vllState.FindRecordCellString(StateManager.Instance.InterestLocality.StateId, 1);
+        //if (txtLocality != null)
+        //    txtLocality.TextValue = StateManager.Instance.InterestLocality.StateId == -1L ? vllCountry.FindRecordCellString(StateManager.Instance.InterestLocality.CountryId, 0) :
+        //                                                                                   vllState.FindRecordCellString(StateManager.Instance.InterestLocality.StateId, 1);
 
         if (tglInterest != null)
-            tglInterest.Title = StateManager.Instance.InterestLocality.StateId == -1 ? vllCountry.FindRecordCellString(StateManager.Instance.InterestLocality.CountryId, 0) :
-                                                                                       vllState.FindRecordCellString(StateManager.Instance.InterestLocality.StateId, 1);
+            tglInterest.Title = StateManager.Instance.InterestLocality.StateId == -1L ? vllCountry.FindRecordCellString(StateManager.Instance.InterestLocality.CountryId, 0) :
+                                                                                        vllState.FindRecordCellString(StateManager.Instance.InterestLocality.StateId, 1);
         if (tglLocal != null)
-            tglLocal.Title = StateManager.Instance.InterestLocality.StateId == -1 ? vllCountry.FindRecordCellString(StateManager.Instance.InterestLocality.CountryId, 0) :
-                                                                                    vllState.FindRecordCellString(StateManager.Instance.InterestLocality.StateId, 1);
+            tglLocal.Title = StateManager.Instance.InterestLocality.StateId == -1L ? vllCountry.FindRecordCellString(StateManager.Instance.InterestLocality.CountryId, 0) :
+                                                                                     vllState.FindRecordCellString(StateManager.Instance.InterestLocality.StateId, 1);
 
         if (!MustReset && !force)
             return;
@@ -126,6 +126,15 @@ public class NewsFeedAction : MonoBehaviour
         GetPosts(0, new NewsUserData(-1, DateTime.UtcNow), 2);
 
         MustReset = false;
+    }
+
+    long localCountryId = -1L;
+    long localStateId = -1L;
+
+    public void ResetLocal()
+    {
+        localCountryId = -1L;
+        localStateId = -1L;
     }
 
     public void CheckLocal()
@@ -160,8 +169,8 @@ public class NewsFeedAction : MonoBehaviour
 
             PostTypeId = PostType.News,
             AppUserId = appUserId,
-            CountryId = appUserId != -1 ? -1 : StateManager.Instance.InterestLocality.CountryId,
-            StateId = appUserId != -1 ? -1 : StateManager.Instance.InterestLocality.StateId,
+            CountryId = appUserId != -1 ? -1 : localCountryId != -1 ? localCountryId : StateManager.Instance.InterestLocality.CountryId,
+            StateId = appUserId != -1 ? -1 : localCountryId != -1 ? localStateId : StateManager.Instance.InterestLocality.StateId,
             Status = 1,
 
             NewsTypeIds = typeIds,
