@@ -10,6 +10,7 @@ using Leap.Data.Collections;
 using Leap.UI.Elements;
 using Leap.UI.Page;
 using Leap.UI.Dialog;
+using Leap.UI.Extensions;
 
 using Sirenix.OdinInspector;
 
@@ -35,6 +36,10 @@ public class NewsFeedAction : MonoBehaviour
     Toggle tglLocal = null;
     [SerializeField]
     Button btnLocal = null;
+    [SerializeField]
+    ComboAdapter cmbLocalCountry = null;
+    [SerializeField]
+    ComboAdapter cmbLocalState = null;
 
     [Title("Data")]
     [SerializeField]
@@ -144,7 +149,16 @@ public class NewsFeedAction : MonoBehaviour
             tglLocal.Click();
             return;
         }
+
         Debug.Log("ChangeLocal");
+    }
+
+    public void OnLocalCountry()
+    {
+    }
+
+    public void OnLocalState()
+    {
     }
 
     public void GetPosts(int startLoopIdx, object userData, int direction)
