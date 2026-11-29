@@ -19,7 +19,9 @@ public class OnboardingAction : MonoBehaviour
     [Space, SerializeField]
     Text txtName = null;
     [SerializeField]
-    Text txtCountry = null;
+    Text txtInterestCountry = null;
+    [SerializeField]
+    Text txtCurrentCountry = null;
     [SerializeField]
     Text txtDone = null;
 
@@ -31,9 +33,6 @@ public class OnboardingAction : MonoBehaviour
     [Title("Data")]
     [SerializeField]
     DataMapper dtmIdentity = null;
-
-    [SerializeField]
-    DataMapper dtmAddress = null;
 
     [SerializeField]
     ValueList vllCountry = null;
@@ -67,7 +66,6 @@ public class OnboardingAction : MonoBehaviour
     AccessService accessService = null;
     
     Identity identity = null;
-    Address address = null;
     String portrait = null;
 
     private void Awake()
@@ -85,7 +83,6 @@ public class OnboardingAction : MonoBehaviour
     {
         imgPortrait.ClearValue();
         dtmIdentity.ClearElements();
-        dtmAddress.ClearElements();
     }
 
     private void Method7(bool param7)
@@ -131,8 +128,6 @@ public class OnboardingAction : MonoBehaviour
             }
         }
 
-        address = dtmAddress.BuildClass<Address>();
-
         portrait = imgPortrait.Sprite != null ? imgPortrait.Sprite.ToStrBase64(ImageType.JPG) : "";
 
         if (portrait == "")
@@ -148,39 +143,38 @@ public class OnboardingAction : MonoBehaviour
                                identity.BirthStateId == -1 &&
                                identity.BirthCityId == -1;
 
-        bool isAddressEmpty = address.CountryId == -1 && address.StateId == -1 && address.CityId == -1;
 
-        if (isPersonalEmpty && isAddressEmpty)
-        {
-            ChoiceDialog.Instance.Error("¿Lo quieres hacer luego?", emptyMessage, ChangeExitPage, () => PageManager.Instance.ChangePage(pagStart), "Sí, deseo salir", "Continuar con perfil");
-            return;
-        }
+        // WIP RM
+        //if (isPersonalEmpty && isAddressEmpty)
+        //{
+        //    ChoiceDialog.Instance.Error("¿Lo quieres hacer luego?", emptyMessage, ChangeExitPage, () => PageManager.Instance.ChangePage(pagStart), "Sí, deseo salir", "Continuar con perfil");
+        //    return;
+        //}
 
         long appUserId = StateManager.Instance.AppUser.Id;
 
-        accessService.Onboarding(new OnboardingRequest(appUserId, identity, address, portrait));
+        accessService.Onboarding(new OnboardingRequest(appUserId, identity, null, portrait));
     }
 
     public void ApplyOnboarding(OnboardingResponse obdResponse)
     {       
         identity.Id = obdResponse.IdentityId;
-        address.Id = obdResponse.AddressId;
 
         StateManager.Instance.UpdateOption(0, 2);
         StateManager.Instance.Identity = identity;
-        StateManager.Instance.Address = address;
 
         // Locality Default
         if (obdResponse.LocalityResponse != null)
         {
-            Locality interestLocality = new Locality(obdResponse.LocalityResponse.InterestLocalityId, StateManager.Instance.AppUser.Id, 1,
-                                                     identity.BirthCountryId, identity.BirthStateId, identity.BirthCityId, 1);
+            // WIP RM
+            //Locality interestLocality = new Locality(obdResponse.LocalityResponse.InterestLocalityId, StateManager.Instance.AppUser.Id, 1,
+            //                                         identity.BirthCountryId, identity.BirthStateId, identity.BirthCityId, 1);
 
-            Locality currentLocality = new Locality(obdResponse.LocalityResponse.CurrentLocalityId, StateManager.Instance.AppUser.Id, 2,
-                                                    address.CountryId, address.StateId, address.CityId, 1);
+            //Locality currentLocality = new Locality(obdResponse.LocalityResponse.CurrentLocalityId, StateManager.Instance.AppUser.Id, 2,
+            //                                        address.CountryId, address.StateId, address.CityId, 1);
 
-            StateManager.Instance.InterestLocality = interestLocality;
-            StateManager.Instance.CurrentLocality = currentLocality;
+            //StateManager.Instance.InterestLocality = interestLocality;
+            //StateManager.Instance.CurrentLocality = currentLocality;
         }
 
         if (portrait != null)
@@ -193,9 +187,9 @@ public class OnboardingAction : MonoBehaviour
 
         txtName.TextValue = isNameEmpty ? "Sin nombre" : identity.FirstName1 + " " + identity.LastName1;
 
-        bool isBirthPlaceEmpty = identity.BirthCountryId == -1;
-
-        txtCountry.TextValue = isBirthPlaceEmpty ? "Sin lugar de nacimiento" : "De " + vllCountry.FindRecordCellString(identity.BirthCountryId, "Name");
+        // WIP RM
+        txtInterestCountry.TextValue = "De " + vllCountry.FindRecordCellString(-1, "Name");
+        txtCurrentCountry.TextValue = "Vive en " + vllCountry.FindRecordCellString(-1, "Name");
 
         txtDone.TextValue = isNameEmpty ? "¡Listo!" : "¡Listo " + identity.FirstName1 + "!";
 
