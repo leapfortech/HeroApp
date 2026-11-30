@@ -109,16 +109,17 @@ public class NewsFeedAction : MonoBehaviour
 
     public void ResetPosts(bool force)
     {
-        //if (txtLocality != null)
-        //    txtLocality.TextValue = StateManager.Instance.InterestLocality.StateId == -1L ? vllCountry.FindRecordCellString(StateManager.Instance.InterestLocality.CountryId, 0) :
-        //                                                                                   vllState.FindRecordCellString(StateManager.Instance.InterestLocality.StateId, 1);
-
         if (tglInterest != null)
+        {
             tglInterest.Title = StateManager.Instance.InterestLocality.StateId == -1L ? vllCountry.FindRecordCellString(StateManager.Instance.InterestLocality.CountryId, 0) :
                                                                                         vllState.FindRecordCellString(StateManager.Instance.InterestLocality.StateId, 1);
+            ThemeManager.Instance.RefreshStylesInHierarchy(tglInterest.gameObject);
+        }
         if (tglLocal != null)
-            tglLocal.Title = StateManager.Instance.InterestLocality.StateId == -1L ? vllCountry.FindRecordCellString(StateManager.Instance.InterestLocality.CountryId, 0) :
-                                                                                     vllState.FindRecordCellString(StateManager.Instance.InterestLocality.StateId, 1);
+        {
+            tglLocal.Title = localStateId == -1L ? localCountryId == -1 ? "-" : vllCountry.FindRecordCellString(localCountryId, 0) : vllState.FindRecordCellString(localStateId, 1);
+            ThemeManager.Instance.RefreshStylesInHierarchy(tglLocal.gameObject);
+        }
 
         if (!MustReset && !force)
             return;
@@ -150,15 +151,31 @@ public class NewsFeedAction : MonoBehaviour
             return;
         }
 
-        Debug.Log("ChangeLocal");
+        cmbLocalCountry.Combo.Click();
     }
 
     public void OnLocalCountry()
     {
+        if (cmbLocalCountry.SelectedIndex == -1)
+            return;
+
+        Invoke(nameof(DelayedClick), 0.2f);
+    }
+
+    private void DelayedClick()
+    {
+        cmbLocalState.Combo.Click();
     }
 
     public void OnLocalState()
     {
+        if (cmbLocalState.SelectedIndex == -1)
+            return;
+
+        localCountryId = cmbLocalCountry.GetSelectedId();
+        localStateId = cmbLocalState.GetSelectedId();
+
+        ResetPosts(true);
     }
 
     public void GetPosts(int startLoopIdx, object userData, int direction)
