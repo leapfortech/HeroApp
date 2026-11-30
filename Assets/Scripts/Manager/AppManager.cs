@@ -145,6 +145,8 @@ public class AppManager : SingletonBehaviour<AppManager>
         for (int i = 0; i < appParams.Length; i++)
             dicAppParams.Add(appParams[i].Name, appParams[i].Value);
 
+        StateManager.Instance.InitCountries();
+
 #if UNITY_EDITOR
         if (PageManager.Instance.TimeoutDelay == 0)
 #endif

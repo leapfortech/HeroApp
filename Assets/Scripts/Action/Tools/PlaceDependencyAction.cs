@@ -32,40 +32,20 @@ public class PlaceDependencyAction : MonoBehaviour
     [SerializeField]
     UnityBoolEvent onCityActivated = null;
 
-    HashSet<long> countriesWithState;
-    HashSet<long> countriesWithCity;
-
-    private HashSet<long> ParseCountryList(string value)
-    {
-        HashSet<long> result = new HashSet<long>();
-
-        if (String.IsNullOrWhiteSpace(value))
-            return result;
-
-        String[] countryIds = value.Split('|');
-
-        foreach (String countryId in countryIds)
-        {
-            if (long.TryParse(countryId, out long id))
-                result.Add(id);
-        }
-
-        return result;
-    }
+    bool initialized = false;
 
     public void Initialize()
     {
-        if (countriesWithState != null)
+        if (initialized)
             return;
-
-        countriesWithState = ParseCountryList(AppManager.Instance.GetParamValue("CountriesWithState"));
-        countriesWithCity = ParseCountryList(AppManager.Instance.GetParamValue("CountriesWithCity"));
 
         cmbCountry.gameObject.SetActive(true);
         cmbState.gameObject.SetActive(false);
 
         if (cmbCity != null)
             cmbCity.gameObject.SetActive(false);
+
+        initialized = true;
     }
 
     public void Clear()
@@ -103,13 +83,10 @@ public class PlaceDependencyAction : MonoBehaviour
 
         long countryId = cmbCountry.GetSelectedId();
 
-        bool hasState = countriesWithState.Contains(countryId);
-        bool hasCity = countriesWithCity.Contains(countryId);
-
-        ActivateState(hasState);
+        ActivateState(StateManager.Instance.HasState(countryId));
         
         if (cmbCity != null)
-            ActivateCity(hasCity);
+            ActivateCity(StateManager.Instance.HasCity(countryId));
     }
 
     public void RefreshState()
@@ -118,7 +95,7 @@ public class PlaceDependencyAction : MonoBehaviour
 
         long countryId = cmbCountry.GetSelectedId();
 
-        if (countriesWithCity.Contains(countryId) && cmbState.GetSelectedId() != -1)
+        if (StateManager.Instance.HasCity(countryId) && cmbState.GetSelectedId() != -1)
             ActivateCity(true);
         else
             ActivateCity(false);

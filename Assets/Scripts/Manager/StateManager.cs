@@ -56,6 +56,44 @@ public class StateManager : SingletonBehaviour<StateManager>
 
     public List<PuzzleResultSummary> PuzzleResultSummarys { get; set; }
 
+    // Locality
+    private HashSet<long> countriesWithState;
+    private HashSet<long> countriesWithCity;
+
+    public void InitCountries()
+    {
+        countriesWithState = ParseCountryList(AppManager.Instance.GetParamValue("CountriesWithState"));
+        countriesWithCity = ParseCountryList(AppManager.Instance.GetParamValue("CountriesWithCity"));
+    }
+
+    private HashSet<long> ParseCountryList(string value)
+    {
+        HashSet<long> result = new HashSet<long>();
+
+        if (String.IsNullOrWhiteSpace(value))
+            return result;
+
+        String[] countryIds = value.Split('|');
+
+        foreach (String countryId in countryIds)
+        {
+            if (long.TryParse(countryId, out long id))
+                result.Add(id);
+        }
+
+        return result;
+    }
+
+    public bool HasState(long countryId)
+    {
+        return countriesWithState.Contains(countryId);
+    }
+
+    public bool HasCity(long countryId)
+    {
+        return countriesWithCity.Contains(countryId);
+    }
+
     // Option
     public long GetOption(int idx)
     {

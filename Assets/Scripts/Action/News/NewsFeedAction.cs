@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
@@ -162,11 +163,26 @@ public class NewsFeedAction : MonoBehaviour
         if (cmbLocalCountry.SelectedIndex == -1)
             return;
 
-        Invoke(nameof(DelayedClick), 0.2f);
+        if (!StateManager.Instance.HasState(cmbLocalCountry.GetSelectedId()))
+        {
+            bool first = localCountryId == -1L;
+            localCountryId = cmbLocalCountry.GetSelectedId();
+            localStateId = -1;
+
+            if (first)
+                tglLocal.Click();
+            else
+                ResetPosts(true);
+            return;
+        }
+
+        //Invoke(nameof(DelayedClick), 0.05f);
+        StartCoroutine(DelayedClick());
     }
 
-    private void DelayedClick()
+    private IEnumerator DelayedClick()
     {
+        yield return null;
         cmbLocalState.Combo.Click();
     }
 
@@ -338,7 +354,6 @@ public class NewsFeedAction : MonoBehaviour
         loopValue.SetText(12, reactionCount == 0 ? "Sin reacciones" : $"{FeedHelper.Instance.FormatCount(reactionCount)} {(reactionCount == 1 ? "reacción" : "reacciones")}");
 
         loopValue.SetActive(13, !String.IsNullOrWhiteSpace(newsFeed.Source));
-
     }
 
     public void SelectValue(int idx)
