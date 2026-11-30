@@ -207,8 +207,8 @@ public class NewsFeedAction : MonoBehaviour
 
             PostTypeId = PostType.News,
             AppUserId = appUserId,
-            CountryId = appUserId != -1 ? -1 : localCountryId != -1 ? localCountryId : StateManager.Instance.InterestLocality.CountryId,
-            StateId = appUserId != -1 ? -1 : localCountryId != -1 ? localStateId : StateManager.Instance.InterestLocality.StateId,
+            CountryId = appUserId != -1 ? -1 : tglLocal.Checked ? localCountryId : StateManager.Instance.InterestLocality.CountryId,
+            StateId = appUserId != -1 ? -1 : tglLocal.Checked ? localStateId : StateManager.Instance.InterestLocality.StateId,
             Status = 1,
 
             NewsTypeIds = typeIds,
