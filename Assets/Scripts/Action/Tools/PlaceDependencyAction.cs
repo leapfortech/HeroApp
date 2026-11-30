@@ -32,7 +32,6 @@ public class PlaceDependencyAction : MonoBehaviour
     [SerializeField]
     UnityBoolEvent onCityActivated = null;
 
-    private bool initialized = false;
     HashSet<long> countriesWithState;
     HashSet<long> countriesWithCity;
 
@@ -56,7 +55,7 @@ public class PlaceDependencyAction : MonoBehaviour
 
     public void Initialize()
     {
-        if (initialized)
+        if (countriesWithState != null)
             return;
 
         countriesWithState = ParseCountryList(AppManager.Instance.GetParamValue("CountriesWithState"));
@@ -67,8 +66,6 @@ public class PlaceDependencyAction : MonoBehaviour
 
         if (cmbCity != null)
             cmbCity.gameObject.SetActive(false);
-
-        initialized = true;
     }
 
     public void Clear()

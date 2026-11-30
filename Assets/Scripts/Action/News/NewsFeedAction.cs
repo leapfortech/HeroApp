@@ -80,7 +80,7 @@ public class NewsFeedAction : MonoBehaviour
 
     private void Start()
     {
-        btnLocal.AddAction(CheckLocal);
+        btnLocal?.AddAction(CheckLocal);
     }
 
     public bool SetMustReset()
@@ -117,7 +117,7 @@ public class NewsFeedAction : MonoBehaviour
         }
         if (tglLocal != null)
         {
-            tglLocal.Title = localStateId == -1L ? localCountryId == -1 ? "-" : vllCountry.FindRecordCellString(localCountryId, 0) : vllState.FindRecordCellString(localStateId, 1);
+            tglLocal.Title = localStateId == -1L ? localCountryId == -1 ? "Elige otro lugar de tu interés" : vllCountry.FindRecordCellString(localCountryId, 0) : vllState.FindRecordCellString(localStateId, 1);
             ThemeManager.Instance.RefreshStylesInHierarchy(tglLocal.gameObject);
         }
 
@@ -147,8 +147,11 @@ public class NewsFeedAction : MonoBehaviour
     {
         if (!tglLocal.Checked)
         {
-            tglLocal.Click();
-            return;
+            if (localCountryId != -1L)
+            {
+                tglLocal.Click();
+                return;
+            }
         }
 
         cmbLocalCountry.Combo.Click();
@@ -172,10 +175,14 @@ public class NewsFeedAction : MonoBehaviour
         if (cmbLocalState.SelectedIndex == -1)
             return;
 
+        bool first = localCountryId == -1L;
         localCountryId = cmbLocalCountry.GetSelectedId();
         localStateId = cmbLocalState.GetSelectedId();
 
-        ResetPosts(true);
+        if (first)
+            tglLocal.Click();
+        else
+            ResetPosts(true);
     }
 
     public void GetPosts(int startLoopIdx, object userData, int direction)
