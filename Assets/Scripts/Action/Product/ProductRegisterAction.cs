@@ -18,6 +18,8 @@ public class ProductRegisterAction : MonoBehaviour
     [SerializeField]
     ElementValue[] elementValues = null;
     [Space, SerializeField]
+    ElementValue[] contactElementValues = null;
+    [Space, SerializeField]
     InputField ifdPrice = null;
     [SerializeField]
     Toggle tglDiscountPrice = null;
@@ -114,6 +116,9 @@ public class ProductRegisterAction : MonoBehaviour
             ChoiceDialog.Instance.Error("Precio de descuento", "El precio de descuento debe ser menor al precio regular.");
             return;
         }
+
+        if (!ElementHelper.Validate(contactElementValues))
+            return;
 
         ScreenDialog.Instance.Display();
 

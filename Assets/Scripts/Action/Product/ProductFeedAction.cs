@@ -278,7 +278,7 @@ public class ProductFeedAction : MonoBehaviour
             loopValue.SetText(pos + 2, saleLocation);
             loopValue.SetText(pos + 4, $"<line-height=70%>{productFeed.ProductSubtype}");
             loopValue.SetText(pos + 6, $"<line-height=70%>{productFeed.Title}");
-            loopValue.SetText(pos + 8, $"{productFeed.Currency} {productFeed.Price.ToString("N2", CultureInfo.InvariantCulture)}");
+            loopValue.SetText(pos + 8, $"{productFeed.Currency} {(productFeed.DiscountPrice > 0d ? productFeed.DiscountPrice : productFeed.Price).ToString("N2", CultureInfo.InvariantCulture)}");
             loopValue.SetActive(pos + 10, false);
 
             loopValue.SetCheck(pos + 0, productFeed.Favorite != 0);

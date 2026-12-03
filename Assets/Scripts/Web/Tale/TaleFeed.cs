@@ -62,6 +62,7 @@ public class TaleFeed
         ReactionPhraseId = taleFull.ReactionPhraseId;
         CommentCount = taleFull.CommentCount;
         Alias = taleFull.AppUserAlias;
+        ThumbnailSprite = taleFull.AppUserInfo.ThumbnailSprite;
         //InterestLocality = interestLocality;
         //CurrentLocality = currentLocality;
         PublicationDateTime = taleFull.PublicationDateTime;

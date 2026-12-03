@@ -114,6 +114,8 @@ public class HappeningUpdateAction : MonoBehaviour
         this.happeningFull = happeningFull;
 
         tglHasPayment.Checked = happeningFull.HasPayment == 1;
+        ifdPaymentDetails.gameObject.SetActive(tglHasPayment.Checked);
+
         tglIsPublic.Checked = happeningFull.IsPublic == 1;
         tglHasSignup.Checked = happeningFull.HasSignup == 1;
 

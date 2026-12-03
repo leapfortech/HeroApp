@@ -21,6 +21,8 @@ public class ProductUpdateAction : MonoBehaviour
     [SerializeField]
     ElementValue[] elementValues = null;
     [Space, SerializeField]
+    ElementValue[] contactElementValues = null;
+    [Space, SerializeField]
     InputField ifdPrice = null;
     [SerializeField]
     Toggle tglDiscountPrice = null;
@@ -106,9 +108,10 @@ public class ProductUpdateAction : MonoBehaviour
 
         this.productFull = productFull;
 
-        dtmProductFull.PopulateClass<ProductFull>(productFull);
-
         tglDiscountPrice.Checked = this.productFull.DiscountPrice > 0d;
+        ifdDiscountPrice.gameObject.SetActive(tglDiscountPrice.Checked);
+
+        dtmProductFull.PopulateClass<ProductFull>(productFull);
 
         // Contact
 
@@ -186,6 +189,9 @@ public class ProductUpdateAction : MonoBehaviour
             ChoiceDialog.Instance.Error("Precio de descuento", "El precio de descuento es mayor al precio regular.");
             return;
         }
+
+        if (!ElementHelper.Validate(contactElementValues))
+            return;
 
         List<LinkFull> linkFulls = new();
 
