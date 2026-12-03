@@ -20,13 +20,7 @@ public class ProductFeedAction : MonoBehaviour
     [SerializeField]
     ToggleGroup tggLocalityFavorite = null;
     [SerializeField]
-    Text lblLocality = null;
-    [SerializeField]
-    Text txtLocality = null;
-    [SerializeField]
     int feedCount = 20;
-
-    [Title("Loop")]
     [SerializeField]
     LoopScroller loopFeed = null;
     [SerializeField]
@@ -35,6 +29,12 @@ public class ProductFeedAction : MonoBehaviour
     GameObject gobEmptyFavorite;
     //[SerializeField]
     //bool smoothReload = true;
+
+    [Title("Locality")]
+    [SerializeField]
+    Text lblLocality = null;
+    [SerializeField]
+    Text txtLocality = null;
 
     [Title("Data")]
     [SerializeField]

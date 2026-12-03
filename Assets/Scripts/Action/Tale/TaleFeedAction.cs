@@ -1,4 +1,4 @@
-﻿using System;
+﻿ using System;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -16,15 +16,7 @@ public class TaleFeedAction : MonoBehaviour
     [Space]
     [Title("Feed")]
     [SerializeField]
-    ToggleGroup tggLocality = null;
-    [SerializeField]
-    Text lblLocality = null;
-    [SerializeField]
-    Text txtLocality = null;
-    [SerializeField]
     int feedCount = 20;
-
-    [Title("Loop")]
     [SerializeField]
     LoopScroller loopFeed = null;
     [SerializeField]
@@ -32,9 +24,13 @@ public class TaleFeedAction : MonoBehaviour
     [SerializeField]
     float smoothReload = 1f;
 
-    //[Title("Plaint")]
-    //[SerializeField]
-    //ComboAdapter cmbPlaintType = null;
+    [Title("Locality")]
+    [SerializeField]
+    ToggleGroup tggLocality = null;
+    [SerializeField]
+    Text lblLocality = null;
+    [SerializeField]
+    Text txtLocality = null;
 
     [Title("Data")]
     [SerializeField]

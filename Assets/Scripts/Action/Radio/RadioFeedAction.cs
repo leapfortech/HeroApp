@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -21,10 +22,6 @@ public class RadioFeedAction : MonoBehaviour
     [SerializeField]
     int feedCount = 20;
     [SerializeField]
-    Text txtLocality = null;
-
-    [Title("Loop")]
-    [SerializeField]
     LoopScroller loopFeed = null;
     [SerializeField]
     GameObject gobEmptyFeed;
@@ -33,9 +30,17 @@ public class RadioFeedAction : MonoBehaviour
     [SerializeField]
     float smoothReload = 1f;
 
-    //[Title("Plaint")]
-    //[SerializeField]
-    //ComboAdapter cmbPlaintType = null;
+    [Title("Locality")]
+    [SerializeField]
+    Toggle tglInterest = null;
+    [SerializeField]
+    Toggle tglLocal = null;
+    [SerializeField]
+    Button btnLocal = null;
+    [SerializeField]
+    ComboAdapter cmbLocalCountry = null;
+    [SerializeField]
+    ComboAdapter cmbLocalState = null;
 
     [Title("Data")]
     [SerializeField]
@@ -72,6 +77,11 @@ public class RadioFeedAction : MonoBehaviour
         radioService = GetComponent<RadioService>();
     }
 
+    private void Start()
+    {
+        btnLocal?.AddAction(CheckLocal);
+    }
+
     public void CreateLoopFeed()
     {
         int valueCount = feedCount * 4;
@@ -92,8 +102,17 @@ public class RadioFeedAction : MonoBehaviour
 
     public void ResetPosts(bool force)
     {
-        txtLocality.TextValue = StateManager.Instance.InterestLocality.StateId == -1 ? vllCountry.FindRecordCellString(StateManager.Instance.InterestLocality.CountryId, 0) :
-                                                                                       vllState.FindRecordCellString(StateManager.Instance.InterestLocality.StateId, 1);
+        if (tglInterest != null)
+        {
+            tglInterest.Title = StateManager.Instance.InterestLocality.StateId == -1L ? vllCountry.FindRecordCellString(StateManager.Instance.InterestLocality.CountryId, 0) :
+                                                                                        vllState.FindRecordCellString(StateManager.Instance.InterestLocality.StateId, 1);
+            ThemeManager.Instance.RefreshStylesInHierarchy(tglInterest.gameObject);
+        }
+        if (tglLocal != null)
+        {
+            tglLocal.Title = localStateId == -1L ? localCountryId == -1 ? "Elige otro lugar de tu interés" : vllCountry.FindRecordCellString(localCountryId, 0) : vllState.FindRecordCellString(localStateId, 1);
+            ThemeManager.Instance.RefreshStylesInHierarchy(tglLocal.gameObject);
+        }
 
         if (!MustReset && !force)
             return;
@@ -110,10 +129,70 @@ public class RadioFeedAction : MonoBehaviour
         MustReset = false;
     }
 
-    //public void ReloadPosts(bool force)
-    //{
-    //    GetPosts(firstPostIdx, new NewsUserData(firstPostId, DateTime.UtcNow), 3);
-    //}
+    long localCountryId = -1L;
+    long localStateId = -1L;
+
+    public void ResetLocal()
+    {
+        localCountryId = -1L;
+        localStateId = -1L;
+    }
+
+    public void CheckLocal()
+    {
+        if (!tglLocal.Checked)
+        {
+            if (localCountryId != -1L)
+            {
+                tglLocal.Click();
+                return;
+            }
+        }
+
+        cmbLocalCountry.Combo.Click();
+    }
+
+    public void OnLocalCountry()
+    {
+        if (cmbLocalCountry.SelectedIndex == -1)
+            return;
+
+        if (!StateManager.Instance.HasState(cmbLocalCountry.GetSelectedId()))
+        {
+            bool first = localCountryId == -1L;
+            localCountryId = cmbLocalCountry.GetSelectedId();
+            localStateId = -1;
+
+            if (first)
+                tglLocal.Click();
+            else
+                ResetPosts(true);
+            return;
+        }
+
+        StartCoroutine(DelayedClick());
+    }
+
+    private IEnumerator DelayedClick()
+    {
+        yield return null;
+        cmbLocalState.Combo.Click();
+    }
+
+    public void OnLocalState()
+    {
+        if (cmbLocalState.SelectedIndex == -1)
+            return;
+
+        bool first = localCountryId == -1L;
+        localCountryId = cmbLocalCountry.GetSelectedId();
+        localStateId = cmbLocalState.GetSelectedId();
+
+        if (first)
+            tglLocal.Click();
+        else
+            ResetPosts(true);
+    }
 
     public void GetPosts(int startLoopIdx, object userData, int direction)
     {
@@ -137,15 +216,13 @@ public class RadioFeedAction : MonoBehaviour
 
             PostTypeId = PostType.Radio,
             AppUserId = -1L, // appUserId,
-            CountryId = StateManager.Instance.InterestLocality.CountryId,
-            StateId = StateManager.Instance.InterestLocality.StateId,
+            CountryId = tglLocal.Checked ? localCountryId : StateManager.Instance.InterestLocality.CountryId,
+            StateId = tglLocal.Checked ? localStateId : StateManager.Instance.InterestLocality.StateId,
             Status = 1,
 
             FavoriteAppUserId = favoriteAppUserId,
             SelectedAppUserId = -1L
         };
-
-        //Debug.Log($"Request : {request.StartDateTime:yyyy/MM/dd HH:mm:ss.fff} [{request.Direction}:{request.Count}]");
 
         radioService.GetFeed(request);
     }
@@ -161,9 +238,6 @@ public class RadioFeedAction : MonoBehaviour
             gobEmptyFavorite.SetActive(response.Total == 0 && favoriteAppUserId != -1L);
 
         int startLoopIdx = response.Chunk % loopFeed.ValuesCount;
-
-        //int endLoopIdx = startLoopIdx + loopFeed.PreloadCount;
-        //Debug.Log($"ApplyPosts : {startLoopIdx.ToString()} > {endLoopIdx.ToString()}, {response.PostFulls[0].PublicationDateTime.ToString("dd/MM/yyyy")} > {response.PostFulls[^1].PublicationDateTime.ToString("dd/MM/yyyy")}");
 
         if (response.Direction < 3)
         {
@@ -227,7 +301,6 @@ public class RadioFeedAction : MonoBehaviour
             {
                 loopFeed.SelectedIndex = (startLoopIdx + feedCount) % loopFeed.ValuesCount;
                 loopFeed.SelectSmooth(dataIndex);
-                //Debug.Log($"{loopFeed.SelectedIndex} | {startLoopIdx} | {feedCount} | {response.PostFulls.Count} | {dataIndex}");
             }
             else
                 loopFeed.SelectedIndex = dataIndex;
@@ -318,63 +391,6 @@ public class RadioFeedAction : MonoBehaviour
 
         MustReset = true;
     }
-
-    // Reaction
-
-    //public void ApplyReaction(int dataIndex, bool check)
-    //{
-    //    selectedIdx = dataIndex % loopFeed.ValuesCount;
-
-    //    loopFeed[selectedIdx].SetCheck(3, false);
-    //    loopFeed.RefreshVisibleValues();
-
-    //    if (!check)
-    //    {
-    //        radioService.DeleteReaction(new Reaction(-1, ((FeedUserData)loopFeed[selectedIdx].UserData).PostId, StateManager.Instance.AppUser.Id));
-    //        return;
-    //    }
-
-    //    cmbReaction.Combo.Click();
-    //}
-
-    //public void RegisterReaction()
-    //{
-    //    long reactionPhraseId = cmbReaction.GetSelectedId();
-
-    //    Reaction reaction = new Reaction(reactionPhraseId, ((FeedUserData)loopFeed[selectedIdx].UserData).PostId, StateManager.Instance.AppUser.Id);
-    //    radioService.RegisterReaction(reaction);
-
-    //    loopFeed[selectedIdx].SetCheck(3, true);
-    //    loopFeed.RefreshVisibleValues();
-    //}
-
-    //public void ApplyDetailReaction(bool check)
-    //{
-    //    loopFeed[selectedIdx].SetCheck(3, check);
-    //    loopFeed.RefreshVisibleValues();
-    //}
-
-    // Plaint
-
-    //public void DisplayPlaintTypes()
-    //{
-    //    cmbPlaintType.Combo.Click();
-    //}
-
-    //public void ApplyPlaint()
-    //{
-    //    ScreenDialog.Instance.Display();
-
-    //    long plaintTypeId = cmbPlaintType.GetSelectedId();
-
-    //    PostPlaint postPlaint = new PostPlaint(plaintTypeId, ((FeedUserData)loopFeed[selectedIdx].UserData).PostId, StateManager.Instance.AppUser.Id);
-    //    //radioService.RegisterPostPlaint(postPlaint);
-    //}
-
-    //public void PlaintRegistered()
-    //{
-    //    ChoiceDialog.Instance.Info("Reporte", "Reporte registrado exitosamente.");
-    //}
 
     // Errors
 

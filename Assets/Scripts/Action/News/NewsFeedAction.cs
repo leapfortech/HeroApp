@@ -29,15 +29,21 @@ public class NewsFeedAction : MonoBehaviour
     float smoothReload = 1f;
 
     [Title("Locality")]
-    //[SerializeField]
-    //Text txtLocality = null;
     [SerializeField]
-    Toggle tglInterest = null;
+    Text txtLocality = null;
     [SerializeField]
-    Toggle tglLocal = null;
+    Button btnLocality = null;
+    [Space, SerializeField]
+    String localityTitle = null;
+    [Space, SerializeField]
+    String interestTitle = null;
     [SerializeField]
-    Button btnLocal = null;
+    Sprite interestIcon = null;
+    [Space, SerializeField]
+    String localTitle = null;
     [SerializeField]
+    Sprite localIcon = null;
+    [Space, SerializeField]
     ComboAdapter cmbLocalCountry = null;
     [SerializeField]
     ComboAdapter cmbLocalState = null;
@@ -81,7 +87,7 @@ public class NewsFeedAction : MonoBehaviour
 
     private void Start()
     {
-        btnLocal?.AddAction(CheckLocal);
+        btnLocality?.AddAction(DisplayLocalityMenu);
     }
 
     public bool SetMustReset()
@@ -110,17 +116,8 @@ public class NewsFeedAction : MonoBehaviour
 
     public void ResetPosts(bool force)
     {
-        if (tglInterest != null)
-        {
-            tglInterest.Title = StateManager.Instance.InterestLocality.StateId == -1L ? vllCountry.FindRecordCellString(StateManager.Instance.InterestLocality.CountryId, 0) :
-                                                                                        vllState.FindRecordCellString(StateManager.Instance.InterestLocality.StateId, 1);
-            ThemeManager.Instance.RefreshStylesInHierarchy(tglInterest.gameObject);
-        }
-        if (tglLocal != null)
-        {
-            tglLocal.Title = localStateId == -1L ? localCountryId == -1 ? "Elige otro lugar de tu interés" : vllCountry.FindRecordCellString(localCountryId, 0) : vllState.FindRecordCellString(localStateId, 1);
-            ThemeManager.Instance.RefreshStylesInHierarchy(tglLocal.gameObject);
-        }
+        if (txtLocality != null)
+            txtLocality.TextValue = GetLocalityName(false);
 
         if (!MustReset && !force)
             return;
@@ -135,6 +132,16 @@ public class NewsFeedAction : MonoBehaviour
         MustReset = false;
     }
 
+    private String GetLocalityName(bool menu)
+    {
+        if ((isLocal && !menu) || (!isLocal && menu))
+            return localStateId == -1L ? vllCountry.FindRecordCellString(localCountryId, 0) : vllState.FindRecordCellString(localStateId, 1);
+
+        return StateManager.Instance.InterestLocality.StateId == -1L ? vllCountry.FindRecordCellString(StateManager.Instance.InterestLocality.CountryId, 0) :
+                                                                       vllState.FindRecordCellString(StateManager.Instance.InterestLocality.StateId, 1);
+    }
+
+    bool isLocal = false;
     long localCountryId = -1L;
     long localStateId = -1L;
 
@@ -144,19 +151,47 @@ public class NewsFeedAction : MonoBehaviour
         localStateId = -1L;
     }
 
-    public void CheckLocal()
+    public void DisplayLocalityMenu()
     {
-        if (!tglLocal.Checked)
+        if (!isLocal)
         {
             if (localCountryId != -1L)
-            {
-                tglLocal.Click();
-                return;
-            }
+                ChoiceDialog.Instance.Message(3, localityTitle, new String[] { localTitle, GetLocalityName(true) }, new Sprite[] { localIcon }, new UnityAction[] { ResetLocalPosts, ChangeLocalCountry, null });
+            else
+                ChangeLocalCountry();
         }
+        else
+            ChoiceDialog.Instance.Message(3, localityTitle, new String[] { interestTitle, GetLocalityName(true) }, new Sprite[] { interestIcon }, new UnityAction[] { ResetInterestPosts, ChangeLocalCountry, null });
+    }
 
+    //private IEnumerator DelayedLocalityMenu()
+    //{
+    //    yield return null;
+    //    DisplayLocalityMenu();
+    //}
+
+    public void ResetInterestPosts()
+    {
+        isLocal = false;
+        ResetPosts(true);
+    }
+
+    public void ResetLocalPosts()
+    {
+        isLocal = true;
+        ResetPosts(true);
+    }
+
+    public void ChangeLocalCountry()
+    {
         cmbLocalCountry.Combo.Click();
     }
+
+    //private IEnumerator DelayedCountryClick()
+    //{
+    //    yield return null;
+    //    cmbLocalCountry.Combo.Click();
+    //}
 
     public void OnLocalCountry()
     {
@@ -165,22 +200,16 @@ public class NewsFeedAction : MonoBehaviour
 
         if (!StateManager.Instance.HasState(cmbLocalCountry.GetSelectedId()))
         {
-            bool first = localCountryId == -1L;
             localCountryId = cmbLocalCountry.GetSelectedId();
             localStateId = -1;
-
-            if (first)
-                tglLocal.Click();
-            else
-                ResetPosts(true);
+            ResetLocalPosts();
             return;
         }
 
-        //Invoke(nameof(DelayedClick), 0.05f);
-        StartCoroutine(DelayedClick());
+        StartCoroutine(DelayedStateClick());
     }
 
-    private IEnumerator DelayedClick()
+    private IEnumerator DelayedStateClick()
     {
         yield return null;
         cmbLocalState.Combo.Click();
@@ -191,14 +220,9 @@ public class NewsFeedAction : MonoBehaviour
         if (cmbLocalState.SelectedIndex == -1)
             return;
 
-        bool first = localCountryId == -1L;
         localCountryId = cmbLocalCountry.GetSelectedId();
         localStateId = cmbLocalState.GetSelectedId();
-
-        if (first)
-            tglLocal.Click();
-        else
-            ResetPosts(true);
+        ResetLocalPosts();
     }
 
     public void GetPosts(int startLoopIdx, object userData, int direction)
@@ -223,8 +247,8 @@ public class NewsFeedAction : MonoBehaviour
 
             PostTypeId = PostType.News,
             AppUserId = appUserId,
-            CountryId = appUserId != -1 ? -1 : tglLocal.Checked ? localCountryId : StateManager.Instance.InterestLocality.CountryId,
-            StateId = appUserId != -1 ? -1 : tglLocal.Checked ? localStateId : StateManager.Instance.InterestLocality.StateId,
+            CountryId = appUserId != -1 ? -1 : isLocal ? localCountryId : StateManager.Instance.InterestLocality.CountryId,
+            StateId = appUserId != -1 ? -1 : isLocal ? localStateId : StateManager.Instance.InterestLocality.StateId,
             Status = 1,
 
             NewsTypeIds = typeIds,

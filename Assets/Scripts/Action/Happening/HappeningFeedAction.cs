@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
@@ -10,6 +11,7 @@ using Leap.Data.Collections;
 using Leap.UI.Elements;
 using Leap.UI.Page;
 using Leap.UI.Dialog;
+using Leap.UI.Extensions;
 
 using Sirenix.OdinInspector;
 
@@ -20,11 +22,7 @@ public class HappeningFeedAction : MonoBehaviour
     [SerializeField]
     ToggleGroup tggFavoriteSelected = null;
     [SerializeField]
-    Text txtLocality = null;
-    [SerializeField]
     int feedCount = 20;
-
-    [Title("Loop")]
     [SerializeField]
     LoopScroller loopFeed = null;
     [SerializeField]
@@ -33,6 +31,26 @@ public class HappeningFeedAction : MonoBehaviour
     GameObject gobEmptyFavorite;
     [SerializeField]
     float smoothReload = 1f;
+
+    [Title("Locality")]
+    [SerializeField]
+    Text txtLocality = null;
+    [SerializeField]
+    Button btnLocality = null;
+    [Space, SerializeField]
+    String localityTitle = null;
+    [Space, SerializeField]
+    String interestTitle = null;
+    [SerializeField]
+    Sprite interestIcon = null;
+    [Space, SerializeField]
+    String localTitle = null;
+    [SerializeField]
+    Sprite localIcon = null;
+    [SerializeField]
+    ComboAdapter cmbLocalCountry = null;
+    [SerializeField]
+    ComboAdapter cmbLocalState = null;
 
     [Title("Data")]
     [SerializeField]
@@ -61,6 +79,11 @@ public class HappeningFeedAction : MonoBehaviour
     private void Awake()
     {
         happeningService = GetComponent<HappeningService>();
+    }
+
+    private void Start()
+    {
+        btnLocality?.AddAction(DisplayLocalityMenu);
     }
 
     public bool SetMustReset()
@@ -103,6 +126,83 @@ public class HappeningFeedAction : MonoBehaviour
         GetPosts(0, new HappeningUserData(-1, DateTime.UtcNow), 2);
 
         MustReset = false;
+    }
+
+    private String GetLocalityName(bool menu)
+    {
+        if ((isLocal && !menu) || (!isLocal && menu))
+            return localStateId == -1L ? vllCountry.FindRecordCellString(localCountryId, 0) : vllState.FindRecordCellString(localStateId, 1);
+
+        return StateManager.Instance.InterestLocality.StateId == -1L ? vllCountry.FindRecordCellString(StateManager.Instance.InterestLocality.CountryId, 0) :
+                                                                       vllState.FindRecordCellString(StateManager.Instance.InterestLocality.StateId, 1);
+    }
+
+    bool isLocal = false;
+    long localCountryId = -1L;
+    long localStateId = -1L;
+
+    public void ResetLocal()
+    {
+        localCountryId = -1L;
+        localStateId = -1L;
+    }
+
+    public void DisplayLocalityMenu()
+    {
+        if (!isLocal)
+            ChoiceDialog.Instance.Message(3, localityTitle, new String[] { localTitle, GetLocalityName(true) }, new Sprite[] { localIcon }, new UnityAction[] { ResetLocalPosts, ChangeLocalCountry });
+        else
+            ChoiceDialog.Instance.Message(3, localityTitle, new String[] { interestTitle, GetLocalityName(true) }, new Sprite[] { interestIcon }, new UnityAction[] { ResetInterestPosts, ChangeLocalCountry });
+    }
+
+    public void ResetInterestPosts()
+    {
+        isLocal = false;
+        ResetPosts(true);
+    }
+
+    public void ResetLocalPosts()
+    {
+        isLocal = true;
+        ResetPosts(true);
+    }
+
+    public void ChangeLocalCountry()
+    {
+        cmbLocalCountry.Combo.Click();
+    }
+
+    public void OnLocalCountry()
+    {
+        if (cmbLocalCountry.SelectedIndex == -1)
+            return;
+
+        if (!StateManager.Instance.HasState(cmbLocalCountry.GetSelectedId()))
+        {
+            localCountryId = cmbLocalCountry.GetSelectedId();
+            localStateId = -1;
+            ResetPosts(true);
+            return;
+        }
+
+        StartCoroutine(DelayedClick());
+    }
+
+    private IEnumerator DelayedClick()
+    {
+        yield return null;
+        cmbLocalState.Combo.Click();
+    }
+
+    public void OnLocalState()
+    {
+        if (cmbLocalState.SelectedIndex == -1)
+            return;
+
+        localCountryId = cmbLocalCountry.GetSelectedId();
+        localStateId = cmbLocalState.GetSelectedId();
+
+        ResetLocalPosts();
     }
 
     public void GetPosts(int startLoopIdx, object userData, int direction)
