@@ -95,7 +95,7 @@ public class ServiceWishRegisterAction : MonoBehaviour
     public void ApplyServiceWish(long serviceWishId)
     {
         Clear();
-        txtDone.TextValue = $"Gracias por tu interés en <b>{vllServiceWishType.FindRecordCellString(serviceWishTypeId, "Name")}</b>. Tu opinión nos ayuda a decidir qué construir después.";
+        txtDone.TextValue = $"Tus comentarios sobre <b>{vllServiceWishType.FindRecordCellString(serviceWishTypeId, "Name")}</b> nos ayuda a decidir qué construir después.";
         PageManager.Instance.ChangePage(pagDone);
     }
 
