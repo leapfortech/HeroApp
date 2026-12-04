@@ -137,8 +137,8 @@ public class NewsFeedAction : MonoBehaviour
         if ((isLocal && !menu) || (!isLocal && menu))
             return localStateId == -1L ? vllCountry.FindRecordCellString(localCountryId, 0) : vllState.FindRecordCellString(localStateId, 1);
 
-        return StateManager.Instance.InterestLocality.StateId == -1L ? vllCountry.FindRecordCellString(StateManager.Instance.InterestLocality.CountryId, 0) :
-                                                                       vllState.FindRecordCellString(StateManager.Instance.InterestLocality.StateId, 1);
+        return StateManager.Instance.InterestLocality.StateId == -1L ? vllCountry.FindRecordCellString(StateManager.Instance.InterestLocality.CountryId, 0)
+                                                                     : vllState.FindRecordCellString(StateManager.Instance.InterestLocality.StateId, 1);
     }
 
     bool isLocal = false;
@@ -164,12 +164,6 @@ public class NewsFeedAction : MonoBehaviour
             ChoiceDialog.Instance.Message(3, localityTitle, new String[] { interestTitle, GetLocalityName(true) }, new Sprite[] { interestIcon }, new UnityAction[] { ResetInterestPosts, ChangeLocalCountry, null });
     }
 
-    //private IEnumerator DelayedLocalityMenu()
-    //{
-    //    yield return null;
-    //    DisplayLocalityMenu();
-    //}
-
     public void ResetInterestPosts()
     {
         isLocal = false;
@@ -186,12 +180,6 @@ public class NewsFeedAction : MonoBehaviour
     {
         cmbLocalCountry.Combo.Click();
     }
-
-    //private IEnumerator DelayedCountryClick()
-    //{
-    //    yield return null;
-    //    cmbLocalCountry.Combo.Click();
-    //}
 
     public void OnLocalCountry()
     {

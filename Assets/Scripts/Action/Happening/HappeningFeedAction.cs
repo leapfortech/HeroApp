@@ -40,14 +40,14 @@ public class HappeningFeedAction : MonoBehaviour
     [Space, SerializeField]
     String localityTitle = null;
     [Space, SerializeField]
-    String interestTitle = null;
+    String currentTitle = null;
     [SerializeField]
-    Sprite interestIcon = null;
+    Sprite currentIcon = null;
     [Space, SerializeField]
     String localTitle = null;
     [SerializeField]
     Sprite localIcon = null;
-    [SerializeField]
+    [Space, SerializeField]
     ComboAdapter cmbLocalCountry = null;
     [SerializeField]
     ComboAdapter cmbLocalState = null;
@@ -109,11 +109,7 @@ public class HappeningFeedAction : MonoBehaviour
     public void ResetPosts(bool force)
     {
         if (txtLocality != null)
-        {
-            String localityName = StateManager.Instance.CurrentLocality.StateId == -1 ? vllCountry.FindRecordCellString(StateManager.Instance.CurrentLocality.CountryId, 0)
-                                                                                      : vllState.FindRecordCellString(StateManager.Instance.CurrentLocality.StateId, 1);
-            txtLocality.TextValue = $"Eventos en {localityName}";
-        }
+            txtLocality.TextValue = GetLocalityName(false);
 
         if (!MustReset && !force)
             return;
@@ -133,8 +129,8 @@ public class HappeningFeedAction : MonoBehaviour
         if ((isLocal && !menu) || (!isLocal && menu))
             return localStateId == -1L ? vllCountry.FindRecordCellString(localCountryId, 0) : vllState.FindRecordCellString(localStateId, 1);
 
-        return StateManager.Instance.InterestLocality.StateId == -1L ? vllCountry.FindRecordCellString(StateManager.Instance.InterestLocality.CountryId, 0) :
-                                                                       vllState.FindRecordCellString(StateManager.Instance.InterestLocality.StateId, 1);
+        return StateManager.Instance.CurrentLocality.StateId == -1L ? vllCountry.FindRecordCellString(StateManager.Instance.CurrentLocality.CountryId, 0) :
+                                                                      vllState.FindRecordCellString(StateManager.Instance.CurrentLocality.StateId, 1);
     }
 
     bool isLocal = false;
@@ -150,12 +146,17 @@ public class HappeningFeedAction : MonoBehaviour
     public void DisplayLocalityMenu()
     {
         if (!isLocal)
-            ChoiceDialog.Instance.Message(3, localityTitle, new String[] { localTitle, GetLocalityName(true) }, new Sprite[] { localIcon }, new UnityAction[] { ResetLocalPosts, ChangeLocalCountry });
+        {
+            if (localCountryId != -1L)
+                ChoiceDialog.Instance.Message(3, localityTitle, new String[] { localTitle, GetLocalityName(true) }, new Sprite[] { localIcon }, new UnityAction[] { ResetLocalPosts, ChangeLocalCountry, null });
+            else
+                ChangeLocalCountry();
+        }
         else
-            ChoiceDialog.Instance.Message(3, localityTitle, new String[] { interestTitle, GetLocalityName(true) }, new Sprite[] { interestIcon }, new UnityAction[] { ResetInterestPosts, ChangeLocalCountry });
+            ChoiceDialog.Instance.Message(3, localityTitle, new String[] { currentTitle, GetLocalityName(true) }, new Sprite[] { currentIcon }, new UnityAction[] { ResetCurrentPosts, ChangeLocalCountry, null });
     }
 
-    public void ResetInterestPosts()
+    public void ResetCurrentPosts()
     {
         isLocal = false;
         ResetPosts(true);
@@ -181,14 +182,14 @@ public class HappeningFeedAction : MonoBehaviour
         {
             localCountryId = cmbLocalCountry.GetSelectedId();
             localStateId = -1;
-            ResetPosts(true);
+            ResetLocalPosts();
             return;
         }
 
-        StartCoroutine(DelayedClick());
+        StartCoroutine(DelayedStateClick());
     }
 
-    private IEnumerator DelayedClick()
+    private IEnumerator DelayedStateClick()
     {
         yield return null;
         cmbLocalState.Combo.Click();
@@ -201,7 +202,6 @@ public class HappeningFeedAction : MonoBehaviour
 
         localCountryId = cmbLocalCountry.GetSelectedId();
         localStateId = cmbLocalState.GetSelectedId();
-
         ResetLocalPosts();
     }
 
@@ -227,8 +227,8 @@ public class HappeningFeedAction : MonoBehaviour
 
             PostTypeId = PostType.Happening,
             AppUserId = appUserId,
-            CountryId = appUserId != -1 ? -1 : StateManager.Instance.CurrentLocality.CountryId,
-            StateId = appUserId != -1 ? -1 : StateManager.Instance.CurrentLocality.StateId,
+            CountryId = appUserId != -1 ? -1 : isLocal ? localCountryId : StateManager.Instance.CurrentLocality.CountryId,
+            StateId = appUserId != -1 ? -1 : isLocal ? localStateId : StateManager.Instance.CurrentLocality.StateId,
             Status = 1,
 
             HappeningTypeIds = typeIds,

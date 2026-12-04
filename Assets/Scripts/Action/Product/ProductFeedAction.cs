@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
@@ -10,6 +11,7 @@ using Leap.Data.Collections;
 using Leap.UI.Elements;
 using Leap.UI.Page;
 using Leap.UI.Dialog;
+using Leap.UI.Extensions;
 
 using Sirenix.OdinInspector;
 
@@ -18,8 +20,6 @@ public class ProductFeedAction : MonoBehaviour
     [Space]
     [Title("Feed")]
     [SerializeField]
-    ToggleGroup tggLocalityFavorite = null;
-    [SerializeField]
     int feedCount = 20;
     [SerializeField]
     LoopScroller loopFeed = null;
@@ -27,14 +27,32 @@ public class ProductFeedAction : MonoBehaviour
     GameObject gobEmptyFeed;
     [SerializeField]
     GameObject gobEmptyFavorite;
-    //[SerializeField]
-    //bool smoothReload = true;
 
     [Title("Locality")]
+    [SerializeField]
+    ToggleGroup tggLocalityFavorite = null;
     [SerializeField]
     Text lblLocality = null;
     [SerializeField]
     Text txtLocality = null;
+    [SerializeField]
+    Button btnLocality = null;
+    [Space, SerializeField]
+    String localityTitle = null;
+    [Space, SerializeField]
+    String currentTitle = null;
+    [SerializeField]
+    String interestTitle = null;
+    [SerializeField]
+    Sprite localityIcon = null;
+    [Space, SerializeField]
+    String localTitle = null;
+    [SerializeField]
+    Sprite localIcon = null;
+    [Space, SerializeField]
+    ComboAdapter cmbLocalCountry = null;
+    [SerializeField]
+    ComboAdapter cmbLocalState = null;
 
     [Title("Data")]
     [SerializeField]
@@ -65,6 +83,11 @@ public class ProductFeedAction : MonoBehaviour
         productService = GetComponent<ProductService>();
     }
 
+    private void Start()
+    {
+        btnLocality?.AddAction(DisplayLocalityMenu);
+    }
+
     public bool SetMustReset()
     {
         MustReset = true;
@@ -92,19 +115,17 @@ public class ProductFeedAction : MonoBehaviour
             if (tggLocalityFavorite.Value == null)
                 SetLocalityFavorite();
 
-            if (tggLocalityFavorite.Value == "0")
+            if (selectedLocality == 0)
             {
                 lblLocality.TextValue = "Productos cerca de ti en";
-                txtLocality.TextValue = StateManager.Instance.CurrentLocality.StateId == -1 ? vllCountry.FindRecordCellString(StateManager.Instance.CurrentLocality.CountryId, "Name")
-                                                                                            : vllState.FindRecordCellString(StateManager.Instance.CurrentLocality.StateId, "Name");
+                txtLocality.TextValue = GetCurrentName(false);
             }
-            else if (tggLocalityFavorite.Value == "1")
+            else if (selectedLocality == 1)
             {
                 lblLocality.TextValue = "Productos de tu tierra en";
-                txtLocality.TextValue = StateManager.Instance.InterestLocality.StateId == -1 ? vllCountry.FindRecordCellString(StateManager.Instance.InterestLocality.CountryId, "Name")
-                                                                                             : vllState.FindRecordCellString(StateManager.Instance.InterestLocality.StateId, "Name");
+                txtLocality.TextValue = GetInterestName(false);
             }
-            else
+            else // == -1)
             {
                 lblLocality.TextValue = "Productos favoritos";
                 txtLocality.TextValue = "De todas las localidades";
@@ -122,6 +143,141 @@ public class ProductFeedAction : MonoBehaviour
         GetPosts(0, new ProductUserData(-1L, DateTime.UtcNow), 2);
 
         MustReset = false;
+    }
+
+    private String GetCurrentName(bool menu)
+    {
+        if ((isCurrentLocal && !menu) || (!isCurrentLocal && menu))
+            return localCurrentStateId == -1L ? vllCountry.FindRecordCellString(localCurrentCountryId, 0) : vllState.FindRecordCellString(localCurrentStateId, 1);
+
+        return StateManager.Instance.CurrentLocality.StateId == -1L ? vllCountry.FindRecordCellString(StateManager.Instance.CurrentLocality.CountryId, 0)
+                                                                    : vllState.FindRecordCellString(StateManager.Instance.CurrentLocality.StateId, 1);
+    }
+
+    private String GetInterestName(bool menu)
+    {
+        if ((isInterestLocal && !menu) || (!isInterestLocal && menu))
+            return localInterestStateId == -1L ? vllCountry.FindRecordCellString(localInterestCountryId, 0) : vllState.FindRecordCellString(localInterestStateId, 1);
+
+        return StateManager.Instance.InterestLocality.StateId == -1L ? vllCountry.FindRecordCellString(StateManager.Instance.InterestLocality.CountryId, 0)
+                                                                     : vllState.FindRecordCellString(StateManager.Instance.InterestLocality.StateId, 1);
+    }
+
+    bool isCurrentLocal = false;
+    long localCurrentCountryId = -1L;
+    long localCurrentStateId = -1L;
+
+    bool isInterestLocal = false;
+    long localInterestCountryId = -1L;
+    long localInterestStateId = -1L;
+
+    public void ResetLocal()
+    {
+        localCurrentCountryId = -1L;
+        localCurrentStateId = -1L;
+
+        localInterestCountryId = -1L;
+        localInterestStateId = -1L;
+    }
+
+    public void DisplayLocalityMenu()
+    {
+        if (selectedLocality == 1)
+        {
+            if (!isInterestLocal)
+            {
+                if (localInterestCountryId != -1L)
+                    ChoiceDialog.Instance.Message(3, localityTitle, new String[] { localTitle, GetInterestName(true) }, new Sprite[] { localIcon }, new UnityAction[] { ResetLocalPosts, ChangeLocalCountry, null });
+                else
+                    ChangeLocalCountry();
+            }
+            else
+                ChoiceDialog.Instance.Message(3, localityTitle, new String[] { interestTitle, GetInterestName(true) }, new Sprite[] { localityIcon }, new UnityAction[] { ResetLocalityPosts, ChangeLocalCountry, null });
+        }
+        else if (selectedLocality == 0)
+        {
+            if (!isCurrentLocal)
+            {
+                if (localCurrentCountryId != -1L)
+                    ChoiceDialog.Instance.Message(3, localityTitle, new String[] { localTitle, GetCurrentName(true) }, new Sprite[] { localIcon }, new UnityAction[] { ResetLocalPosts, ChangeLocalCountry, null });
+                else
+                    ChangeLocalCountry();
+            }
+            else
+                ChoiceDialog.Instance.Message(3, localityTitle, new String[] { currentTitle, GetCurrentName(true) }, new Sprite[] { localityIcon }, new UnityAction[] { ResetLocalityPosts, ChangeLocalCountry, null });
+        }
+    }
+
+    public void ResetLocalityPosts()
+    {
+        if (selectedLocality == 1)
+            isInterestLocal = false;
+        else
+            isCurrentLocal = false;
+        ResetPosts(true);
+    }
+
+    public void ResetLocalPosts()
+    {
+        if (selectedLocality == 1)
+            isInterestLocal = true;
+        else
+            isCurrentLocal = true;
+        ResetPosts(true);
+    }
+
+    public void ChangeLocalCountry()
+    {
+        cmbLocalCountry.Combo.Click();
+    }
+
+    public void OnLocalCountry()
+    {
+        if (cmbLocalCountry.SelectedIndex == -1)
+            return;
+
+        if (!StateManager.Instance.HasState(cmbLocalCountry.GetSelectedId()))
+        {
+            if (selectedLocality == 1)
+            {
+                localInterestCountryId = cmbLocalCountry.GetSelectedId();
+                localInterestStateId = -1;
+            }
+            else
+            {
+                localCurrentCountryId = cmbLocalCountry.GetSelectedId();
+                localCurrentStateId = -1;
+            }
+            ResetLocalPosts();
+            return;
+        }
+
+        StartCoroutine(DelayedStateClick());
+    }
+
+    private IEnumerator DelayedStateClick()
+    {
+        yield return null;
+        cmbLocalState.Combo.Click();
+    }
+
+    public void OnLocalState()
+    {
+        if (cmbLocalState.SelectedIndex == -1)
+            return;
+
+        if (selectedLocality == 1)
+        {
+            localInterestCountryId = cmbLocalCountry.GetSelectedId();
+            localInterestStateId = cmbLocalState.GetSelectedId();
+        }
+        else
+        {
+            localCurrentCountryId = cmbLocalCountry.GetSelectedId();
+            localCurrentStateId = cmbLocalState.GetSelectedId();
+        }
+
+        ResetLocalPosts();
     }
 
     public void GetPosts(int startLoopIdx, object userData, int direction)
@@ -146,8 +302,8 @@ public class ProductFeedAction : MonoBehaviour
 
             PostTypeId = PostType.Product,
             AppUserId = appUserId,
-            CountryId = interestLocality == 1 ? StateManager.Instance.InterestLocality.CountryId : interestLocality == 0 ? StateManager.Instance.CurrentLocality.CountryId : -1,
-            StateId = interestLocality == 1 ? StateManager.Instance.InterestLocality.StateId : interestLocality == 0 ? StateManager.Instance.CurrentLocality.StateId: -1,
+            CountryId = appUserId != -1 ? -1 : selectedLocality == 1 ? StateManager.Instance.InterestLocality.CountryId : selectedLocality == 0 ? StateManager.Instance.CurrentLocality.CountryId : -1,
+            StateId = appUserId != -1 ? -1 : selectedLocality == 1 ? StateManager.Instance.InterestLocality.StateId : selectedLocality == 0 ? StateManager.Instance.CurrentLocality.StateId : -1,
             Status = 1,
 
             ProductTypeIds = typeIds,
@@ -344,8 +500,7 @@ public class ProductFeedAction : MonoBehaviour
     }
 
     // Filters
-
-    int interestLocality = -1;
+    int selectedLocality = -1;
     long favoriteAppUserId = -1;
 
     private void SetLocalityFavorite()
@@ -356,11 +511,11 @@ public class ProductFeedAction : MonoBehaviour
         favoriteAppUserId = tggLocalityFavorite.Value == "2" ? StateManager.Instance.AppUser.Id : -1;
 
         if (tggLocalityFavorite.Value == "2")
-            interestLocality = -1;
+            selectedLocality = -1;
         else if (tggLocalityFavorite.Value == "1")
-            interestLocality = 1;
+            selectedLocality = 1;
         else
-            interestLocality = 0;
+            selectedLocality = 0;
     }
 
     public void ApplyLocalityFavorite()
