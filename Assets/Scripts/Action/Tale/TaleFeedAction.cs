@@ -36,18 +36,6 @@ public class TaleFeedAction : MonoBehaviour
     [SerializeField]
     Button btnLocality = null;
     [Space, SerializeField]
-    String localityTitle = null;
-    [Space, SerializeField]
-    String currentTitle = null;
-    [SerializeField]
-    String interestTitle = null;
-    [SerializeField]
-    Sprite localityIcon = null;
-    [Space, SerializeField]
-    String localTitle = null;
-    [SerializeField]
-    Sprite localIcon = null;
-    [Space, SerializeField]
     ComboAdapter cmbLocalCountry = null;
     [SerializeField]
     ComboAdapter cmbLocalState = null;
@@ -195,24 +183,24 @@ public class TaleFeedAction : MonoBehaviour
             if (!isCurrentLocal)
             {
                 if (localCurrentCountryId != -1L)
-                    ChoiceDialog.Instance.Message(3, localityTitle, new String[] { localTitle, GetCurrentName(true) }, new Sprite[] { localIcon }, new UnityAction[] { ResetLocalPosts, ChangeLocalCountry, null });
+                    ChoiceDialog.Instance.Message(3, FeedHelper.LocalityTitle, new String[] { FeedHelper.LocalTitle, GetCurrentName(true) }, new Sprite[] { FeedHelper.Instance.LocalIcon }, new UnityAction[] { ResetLocalPosts, ChangeLocalCountry, null });
                 else
                     ChangeLocalCountry();
             }
             else
-                ChoiceDialog.Instance.Message(3, localityTitle, new String[] { currentTitle, GetCurrentName(true) }, new Sprite[] { localityIcon }, new UnityAction[] { ResetLocalityPosts, ChangeLocalCountry, null });
+                ChoiceDialog.Instance.Message(3, FeedHelper.LocalityTitle, new String[] { FeedHelper.CurrentTitle, GetCurrentName(true) }, new Sprite[] { FeedHelper.Instance.CurrentIcon }, new UnityAction[] { ResetLocalityPosts, ChangeLocalCountry, null });
         }
         else
         {
             if (!isInterestLocal)
             {
                 if (localInterestCountryId != -1L)
-                    ChoiceDialog.Instance.Message(3, localityTitle, new String[] { localTitle, GetInterestName(true) }, new Sprite[] { localIcon }, new UnityAction[] { ResetLocalPosts, ChangeLocalCountry, null });
+                    ChoiceDialog.Instance.Message(3, FeedHelper.LocalityTitle, new String[] { FeedHelper.LocalTitle, GetInterestName(true) }, new Sprite[] { FeedHelper.Instance.LocalIcon }, new UnityAction[] { ResetLocalPosts, ChangeLocalCountry, null });
                 else
                     ChangeLocalCountry();
             }
             else
-                ChoiceDialog.Instance.Message(3, localityTitle, new String[] { interestTitle, GetInterestName(true) }, new Sprite[] { localityIcon }, new UnityAction[] { ResetLocalityPosts, ChangeLocalCountry, null });
+                ChoiceDialog.Instance.Message(3, FeedHelper.LocalityTitle, new String[] { FeedHelper.InterestTitle, GetInterestName(true) }, new Sprite[] { FeedHelper.Instance.InterestIcon }, new UnityAction[] { ResetLocalityPosts, ChangeLocalCountry, null });
         }
     }
 
@@ -234,8 +222,23 @@ public class TaleFeedAction : MonoBehaviour
         ResetPosts(true);
     }
 
+    public int[] GetDefaultCountryIndexes()
+    {
+        if (!interestLocality)
+            return new int[] { isCurrentLocal ? localCurrentStateId == -1L ? vllCountry.FindRecord(localCurrentCountryId).Index : vllState.FindRecord(localCurrentStateId).Index : vllCountry.FindRecord(StateManager.Instance.CurrentLocality.CountryId).Index };
+        return new int[] { isInterestLocal ? localInterestStateId == -1L ? vllCountry.FindRecord(localInterestCountryId).Index : vllState.FindRecord(localInterestStateId).Index : vllCountry.FindRecord(StateManager.Instance.InterestLocality.CountryId).Index };
+    }
+
+    bool startChangeCountry = false;
     public void ChangeLocalCountry()
     {
+        startChangeCountry = true;
+        cmbLocalCountry.ResetSelectedIndexes();
+    }
+
+    private IEnumerator DelayedCountryClick()
+    {
+        yield return null;
         cmbLocalCountry.Combo.Click();
     }
 
@@ -243,6 +246,13 @@ public class TaleFeedAction : MonoBehaviour
     {
         if (cmbLocalCountry.SelectedIndex == -1)
             return;
+
+        if (startChangeCountry)
+        {
+            startChangeCountry = false;
+            StartCoroutine(DelayedCountryClick());
+            return;
+        }
 
         if (!StateManager.Instance.HasState(cmbLocalCountry.GetSelectedId()))
         {

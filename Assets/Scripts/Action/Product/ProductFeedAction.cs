@@ -36,19 +36,9 @@ public class ProductFeedAction : MonoBehaviour
     [SerializeField]
     Text txtLocality = null;
     [SerializeField]
+    Image imgSelect = null;
+    [SerializeField]
     Button btnLocality = null;
-    [Space, SerializeField]
-    String localityTitle = null;
-    [Space, SerializeField]
-    String currentTitle = null;
-    [SerializeField]
-    String interestTitle = null;
-    [SerializeField]
-    Sprite localityIcon = null;
-    [Space, SerializeField]
-    String localTitle = null;
-    [SerializeField]
-    Sprite localIcon = null;
     [Space, SerializeField]
     ComboAdapter cmbLocalCountry = null;
     [SerializeField]
@@ -119,16 +109,22 @@ public class ProductFeedAction : MonoBehaviour
             {
                 lblLocality.TextValue = "Productos cerca de ti en";
                 txtLocality.TextValue = GetCurrentName(false);
+                btnLocality.gameObject.SetActive(true);
+                imgSelect.gameObject.SetActive(true);
             }
             else if (selectedLocality == 1)
             {
                 lblLocality.TextValue = "Productos de tu tierra en";
                 txtLocality.TextValue = GetInterestName(false);
+                btnLocality.gameObject.SetActive(true);
+                imgSelect.gameObject.SetActive(true);
             }
             else // == -1)
             {
-                lblLocality.TextValue = "Productos favoritos";
-                txtLocality.TextValue = "De todas las localidades";
+                lblLocality.TextValue = "Productos favoritos de";
+                txtLocality.TextValue = "Todas las localidades";
+                btnLocality.gameObject.SetActive(false);
+                imgSelect.gameObject.SetActive(false);
             }
         }
 
@@ -182,52 +178,69 @@ public class ProductFeedAction : MonoBehaviour
 
     public void DisplayLocalityMenu()
     {
-        if (selectedLocality == 1)
-        {
-            if (!isInterestLocal)
-            {
-                if (localInterestCountryId != -1L)
-                    ChoiceDialog.Instance.Message(3, localityTitle, new String[] { localTitle, GetInterestName(true) }, new Sprite[] { localIcon }, new UnityAction[] { ResetLocalPosts, ChangeLocalCountry, null });
-                else
-                    ChangeLocalCountry();
-            }
-            else
-                ChoiceDialog.Instance.Message(3, localityTitle, new String[] { interestTitle, GetInterestName(true) }, new Sprite[] { localityIcon }, new UnityAction[] { ResetLocalityPosts, ChangeLocalCountry, null });
-        }
-        else if (selectedLocality == 0)
+        if (selectedLocality == 0)
         {
             if (!isCurrentLocal)
             {
                 if (localCurrentCountryId != -1L)
-                    ChoiceDialog.Instance.Message(3, localityTitle, new String[] { localTitle, GetCurrentName(true) }, new Sprite[] { localIcon }, new UnityAction[] { ResetLocalPosts, ChangeLocalCountry, null });
+                    ChoiceDialog.Instance.Message(3, FeedHelper.LocalityTitle, new String[] { FeedHelper.LocalTitle, GetCurrentName(true) }, new Sprite[] { FeedHelper.Instance.LocalIcon }, new UnityAction[] { ResetLocalPosts, ChangeLocalCountry, null });
                 else
                     ChangeLocalCountry();
             }
             else
-                ChoiceDialog.Instance.Message(3, localityTitle, new String[] { currentTitle, GetCurrentName(true) }, new Sprite[] { localityIcon }, new UnityAction[] { ResetLocalityPosts, ChangeLocalCountry, null });
+                ChoiceDialog.Instance.Message(3, FeedHelper.LocalityTitle, new String[] { FeedHelper.CurrentTitle, GetCurrentName(true) }, new Sprite[] { FeedHelper.Instance.CurrentIcon }, new UnityAction[] { ResetLocalityPosts, ChangeLocalCountry, null });
+        }
+        else if (selectedLocality == 1)
+        {
+            if (!isInterestLocal)
+            {
+                if (localInterestCountryId != -1L)
+                    ChoiceDialog.Instance.Message(3, FeedHelper.LocalityTitle, new String[] { FeedHelper.LocalTitle, GetInterestName(true) }, new Sprite[] { FeedHelper.Instance.LocalIcon }, new UnityAction[] { ResetLocalPosts, ChangeLocalCountry, null });
+                else
+                    ChangeLocalCountry();
+            }
+            else
+                ChoiceDialog.Instance.Message(3, FeedHelper.LocalityTitle, new String[] { FeedHelper.InterestTitle, GetInterestName(true) }, new Sprite[] { FeedHelper.Instance.InterestIcon }, new UnityAction[] { ResetLocalityPosts, ChangeLocalCountry, null });
         }
     }
 
     public void ResetLocalityPosts()
     {
-        if (selectedLocality == 1)
-            isInterestLocal = false;
-        else
+        if (selectedLocality == 0)
             isCurrentLocal = false;
+        else
+            isInterestLocal = false;
         ResetPosts(true);
     }
 
     public void ResetLocalPosts()
     {
-        if (selectedLocality == 1)
-            isInterestLocal = true;
-        else
+        if (selectedLocality == 0)
             isCurrentLocal = true;
+        else
+            isInterestLocal = true;
         ResetPosts(true);
     }
 
+    public int[] GetDefaultCountryIndexes()
+    {
+        if (selectedLocality == 0)
+            return new int[] { isCurrentLocal ? localCurrentStateId == -1L ? vllCountry.FindRecord(localCurrentCountryId).Index : vllState.FindRecord(localCurrentStateId).Index : vllCountry.FindRecord(StateManager.Instance.CurrentLocality.CountryId).Index };
+        if (selectedLocality == 1)
+            return new int[] { isInterestLocal ? localInterestStateId == -1L ? vllCountry.FindRecord(localInterestCountryId).Index : vllState.FindRecord(localInterestStateId).Index : vllCountry.FindRecord(StateManager.Instance.InterestLocality.CountryId).Index };
+        return new int[] { -1 };
+    }
+
+    bool startChangeCountry = false;
     public void ChangeLocalCountry()
     {
+        startChangeCountry = true;
+        cmbLocalCountry.ResetSelectedIndexes();
+    }
+
+    private IEnumerator DelayedCountryClick()
+    {
+        yield return null;
         cmbLocalCountry.Combo.Click();
     }
 
@@ -236,17 +249,24 @@ public class ProductFeedAction : MonoBehaviour
         if (cmbLocalCountry.SelectedIndex == -1)
             return;
 
+        if (startChangeCountry)
+        {
+            startChangeCountry = false;
+            StartCoroutine(DelayedCountryClick());
+            return;
+        }
+
         if (!StateManager.Instance.HasState(cmbLocalCountry.GetSelectedId()))
         {
-            if (selectedLocality == 1)
-            {
-                localInterestCountryId = cmbLocalCountry.GetSelectedId();
-                localInterestStateId = -1;
-            }
-            else
+            if (selectedLocality == 0)
             {
                 localCurrentCountryId = cmbLocalCountry.GetSelectedId();
                 localCurrentStateId = -1;
+            }
+            else
+            {
+                localInterestCountryId = cmbLocalCountry.GetSelectedId();
+                localInterestStateId = -1;
             }
             ResetLocalPosts();
             return;
@@ -276,7 +296,6 @@ public class ProductFeedAction : MonoBehaviour
             localCurrentCountryId = cmbLocalCountry.GetSelectedId();
             localCurrentStateId = cmbLocalState.GetSelectedId();
         }
-
         ResetLocalPosts();
     }
 

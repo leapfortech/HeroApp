@@ -39,7 +39,17 @@ public class FeedHelper : SingletonBehaviour<FeedHelper>
 #pragma warning disable 414 
     [SerializeField]
     DataClass dataClass = null;
-#pragma warning restore 414 
+#pragma warning restore 414
+
+    [Title("Locality")]
+    public Sprite CurrentIcon = null;
+    public Sprite InterestIcon = null;
+    public Sprite LocalIcon = null;
+
+    public const String LocalityTitle = "Elige una ubicación";
+    public const String CurrentTitle = "Donde vivo";
+    public const String InterestTitle = "De donde soy";
+    public const String LocalTitle = "Última ubicación";
 
     // General
     public String GetCountry(long countryId)

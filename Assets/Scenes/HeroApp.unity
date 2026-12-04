@@ -81058,10 +81058,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   comboDialogType: 1
-  defaultIndexes: 42000000
+  defaultIndexes: ffffffff
   onDefaultIndexes:
-    _target: {fileID: 0}
-    _methodName: 
+    _target: {fileID: 1515162085}
+    _methodName: GetDefaultCountryIndexes
     _args: []
     _dynamic: 0
     _typeName: Leap.UI.Extensions.ComboAdapter+IntsGetter, Leap.UI.Extensions, Version=0.0.0.0,
@@ -264363,6 +264363,7 @@ MonoBehaviour:
   lblLocality: {fileID: 65713571}
   txtLocality: {fileID: 1845033142}
   btnLocality: {fileID: 838712321}
+  imgSelect: {fileID: 1672269119}
   localityTitle: "Elige una ubicaci\xF3n"
   currentTitle: Donde vivo
   interestTitle: De donde soy
@@ -552043,6 +552044,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 1094026821316255048, guid: 82dab54e5336f1d4ca787b8742acccd9, type: 3}
   m_PrefabInstance: {fileID: 1672269117}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1672269119 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4699198323004612686, guid: 82dab54e5336f1d4ca787b8742acccd9, type: 3}
+  m_PrefabInstance: {fileID: 1672269117}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b3da975de4087145b7ca116e150cdb9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1672553527
 GameObject:
   m_ObjectHideFlags: 0
@@ -626688,10 +626700,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   comboDialogType: 1
-  defaultIndexes: 42000000
+  defaultIndexes: ffffffff
   onDefaultIndexes:
-    _target: {fileID: 0}
-    _methodName: 
+    _target: {fileID: 830934783}
+    _methodName: GetDefaultCountryIndexes
     _args: []
     _dynamic: 0
     _typeName: Leap.UI.Extensions.ComboAdapter+IntsGetter, Leap.UI.Extensions, Version=0.0.0.0,
@@ -659101,6 +659113,7 @@ MonoBehaviour:
   lblLocality: {fileID: 0}
   txtLocality: {fileID: 0}
   btnLocality: {fileID: 0}
+  imgSelect: {fileID: 0}
   localityTitle: 
   currentTitle: 
   interestTitle: 

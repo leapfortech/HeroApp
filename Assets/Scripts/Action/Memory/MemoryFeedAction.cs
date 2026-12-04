@@ -34,16 +34,6 @@ public class MemoryFeedAction : MonoBehaviour
     [SerializeField]
     Button btnLocality = null;
     [Space, SerializeField]
-    String localityTitle = null;
-    [Space, SerializeField]
-    String interestTitle = null;
-    [SerializeField]
-    Sprite interestIcon = null;
-    [Space, SerializeField]
-    String localTitle = null;
-    [SerializeField]
-    Sprite localIcon = null;
-    [Space, SerializeField]
     ComboAdapter cmbLocalCountry = null;
     [SerializeField]
     ComboAdapter cmbLocalState = null;
@@ -156,12 +146,12 @@ public class MemoryFeedAction : MonoBehaviour
         if (!isLocal)
         {
             if (localCountryId != -1L)
-                ChoiceDialog.Instance.Message(3, localityTitle, new String[] { localTitle, GetLocalityName(true) }, new Sprite[] { localIcon }, new UnityAction[] { ResetLocalPosts, ChangeLocalCountry, null });
+                ChoiceDialog.Instance.Message(3, FeedHelper.LocalityTitle, new String[] { FeedHelper.LocalTitle, GetLocalityName(true) }, new Sprite[] { FeedHelper.Instance.LocalIcon }, new UnityAction[] { ResetLocalPosts, ChangeLocalCountry, null });
             else
                 ChangeLocalCountry();
         }
         else
-            ChoiceDialog.Instance.Message(3, localityTitle, new String[] { interestTitle, GetLocalityName(true) }, new Sprite[] { interestIcon }, new UnityAction[] { ResetInterestPosts, ChangeLocalCountry, null });
+            ChoiceDialog.Instance.Message(3, FeedHelper.LocalityTitle, new String[] { FeedHelper.InterestTitle, GetLocalityName(true) }, new Sprite[] { FeedHelper.Instance.InterestIcon }, new UnityAction[] { ResetInterestPosts, ChangeLocalCountry, null });
     }
 
     public void ResetInterestPosts()

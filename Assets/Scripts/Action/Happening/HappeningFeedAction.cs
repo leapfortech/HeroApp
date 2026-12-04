@@ -38,16 +38,6 @@ public class HappeningFeedAction : MonoBehaviour
     [SerializeField]
     Button btnLocality = null;
     [Space, SerializeField]
-    String localityTitle = null;
-    [Space, SerializeField]
-    String currentTitle = null;
-    [SerializeField]
-    Sprite currentIcon = null;
-    [Space, SerializeField]
-    String localTitle = null;
-    [SerializeField]
-    Sprite localIcon = null;
-    [Space, SerializeField]
     ComboAdapter cmbLocalCountry = null;
     [SerializeField]
     ComboAdapter cmbLocalState = null;
@@ -148,12 +138,12 @@ public class HappeningFeedAction : MonoBehaviour
         if (!isLocal)
         {
             if (localCountryId != -1L)
-                ChoiceDialog.Instance.Message(3, localityTitle, new String[] { localTitle, GetLocalityName(true) }, new Sprite[] { localIcon }, new UnityAction[] { ResetLocalPosts, ChangeLocalCountry, null });
+                ChoiceDialog.Instance.Message(3, FeedHelper.LocalityTitle, new String[] { FeedHelper.LocalTitle, GetLocalityName(true) }, new Sprite[] { FeedHelper.Instance.LocalIcon }, new UnityAction[] { ResetLocalPosts, ChangeLocalCountry, null });
             else
                 ChangeLocalCountry();
         }
         else
-            ChoiceDialog.Instance.Message(3, localityTitle, new String[] { currentTitle, GetLocalityName(true) }, new Sprite[] { currentIcon }, new UnityAction[] { ResetCurrentPosts, ChangeLocalCountry, null });
+            ChoiceDialog.Instance.Message(3, FeedHelper.LocalityTitle, new String[] { FeedHelper.CurrentTitle, GetLocalityName(true) }, new Sprite[] { FeedHelper.Instance.CurrentIcon }, new UnityAction[] { ResetCurrentPosts, ChangeLocalCountry, null });
     }
 
     public void ResetCurrentPosts()
