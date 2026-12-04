@@ -321,8 +321,8 @@ public class ProductFeedAction : MonoBehaviour
 
             PostTypeId = PostType.Product,
             AppUserId = appUserId,
-            CountryId = appUserId != -1 ? -1 : selectedLocality == 1 ? StateManager.Instance.InterestLocality.CountryId : selectedLocality == 0 ? StateManager.Instance.CurrentLocality.CountryId : -1,
-            StateId = appUserId != -1 ? -1 : selectedLocality == 1 ? StateManager.Instance.InterestLocality.StateId : selectedLocality == 0 ? StateManager.Instance.CurrentLocality.StateId : -1,
+            CountryId = appUserId != -1 ? -1 : selectedLocality == 1 ? isInterestLocal ? localInterestCountryId : StateManager.Instance.InterestLocality.CountryId : selectedLocality == 0 ? isCurrentLocal ? localCurrentCountryId : StateManager.Instance.CurrentLocality.CountryId : -1,
+            StateId = appUserId != -1 ? -1 : selectedLocality == 1 ? isInterestLocal ? localInterestStateId : StateManager.Instance.InterestLocality.StateId : selectedLocality == 0 ? isCurrentLocal ? localCurrentStateId : StateManager.Instance.CurrentLocality.StateId : -1,
             Status = 1,
 
             ProductTypeIds = typeIds,
