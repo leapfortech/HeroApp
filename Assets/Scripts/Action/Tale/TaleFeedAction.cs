@@ -169,9 +169,11 @@ public class TaleFeedAction : MonoBehaviour
 
     public void ResetLocal()
     {
+        isCurrentLocal = false;
         localCurrentCountryId = -1L;
         localCurrentStateId = -1L;
 
+        isInterestLocal = false;
         localInterestCountryId = -1L;
         localInterestStateId = -1L;
     }

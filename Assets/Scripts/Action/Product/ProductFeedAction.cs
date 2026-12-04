@@ -143,7 +143,7 @@ public class ProductFeedAction : MonoBehaviour
 
     private String GetCurrentName(bool menu)
     {
-        if ((isCurrentLocal && !menu) || (!isCurrentLocal && menu))
+        if ((isLocalCurrent && !menu) || (!isLocalCurrent && menu))
             return localCurrentStateId == -1L ? vllCountry.FindRecordCellString(localCurrentCountryId, 0) : vllState.FindRecordCellString(localCurrentStateId, 1);
 
         return StateManager.Instance.CurrentLocality.StateId == -1L ? vllCountry.FindRecordCellString(StateManager.Instance.CurrentLocality.CountryId, 0)
@@ -152,26 +152,28 @@ public class ProductFeedAction : MonoBehaviour
 
     private String GetInterestName(bool menu)
     {
-        if ((isInterestLocal && !menu) || (!isInterestLocal && menu))
+        if ((isLocalInterest && !menu) || (!isLocalInterest && menu))
             return localInterestStateId == -1L ? vllCountry.FindRecordCellString(localInterestCountryId, 0) : vllState.FindRecordCellString(localInterestStateId, 1);
 
         return StateManager.Instance.InterestLocality.StateId == -1L ? vllCountry.FindRecordCellString(StateManager.Instance.InterestLocality.CountryId, 0)
                                                                      : vllState.FindRecordCellString(StateManager.Instance.InterestLocality.StateId, 1);
     }
 
-    bool isCurrentLocal = false;
+    bool isLocalCurrent = false;
     long localCurrentCountryId = -1L;
     long localCurrentStateId = -1L;
 
-    bool isInterestLocal = false;
+    bool isLocalInterest = false;
     long localInterestCountryId = -1L;
     long localInterestStateId = -1L;
 
     public void ResetLocal()
     {
+        isLocalCurrent = false;
         localCurrentCountryId = -1L;
         localCurrentStateId = -1L;
 
+        isLocalInterest = false;
         localInterestCountryId = -1L;
         localInterestStateId = -1L;
     }
@@ -180,7 +182,7 @@ public class ProductFeedAction : MonoBehaviour
     {
         if (selectedLocality == 0)
         {
-            if (!isCurrentLocal)
+            if (!isLocalCurrent)
             {
                 if (localCurrentCountryId != -1L)
                     ChoiceDialog.Instance.Message(3, FeedHelper.LocalityTitle, new String[] { FeedHelper.LocalTitle, GetCurrentName(true) }, new Sprite[] { FeedHelper.Instance.LocalIcon }, new UnityAction[] { ResetLocalPosts, ChangeLocalCountry, null });
@@ -192,7 +194,7 @@ public class ProductFeedAction : MonoBehaviour
         }
         else if (selectedLocality == 1)
         {
-            if (!isInterestLocal)
+            if (!isLocalInterest)
             {
                 if (localInterestCountryId != -1L)
                     ChoiceDialog.Instance.Message(3, FeedHelper.LocalityTitle, new String[] { FeedHelper.LocalTitle, GetInterestName(true) }, new Sprite[] { FeedHelper.Instance.LocalIcon }, new UnityAction[] { ResetLocalPosts, ChangeLocalCountry, null });
@@ -207,27 +209,27 @@ public class ProductFeedAction : MonoBehaviour
     public void ResetLocalityPosts()
     {
         if (selectedLocality == 0)
-            isCurrentLocal = false;
+            isLocalCurrent = false;
         else
-            isInterestLocal = false;
+            isLocalInterest = false;
         ResetPosts(true);
     }
 
     public void ResetLocalPosts()
     {
         if (selectedLocality == 0)
-            isCurrentLocal = true;
+            isLocalCurrent = true;
         else
-            isInterestLocal = true;
+            isLocalInterest = true;
         ResetPosts(true);
     }
 
     public int[] GetDefaultCountryIndexes()
     {
         if (selectedLocality == 0)
-            return new int[] { isCurrentLocal ? localCurrentStateId == -1L ? vllCountry.FindRecord(localCurrentCountryId).Index : vllState.FindRecord(localCurrentStateId).Index : vllCountry.FindRecord(StateManager.Instance.CurrentLocality.CountryId).Index };
+            return new int[] { isLocalCurrent ? localCurrentStateId == -1L ? vllCountry.FindRecord(localCurrentCountryId).Index : vllState.FindRecord(localCurrentStateId).Index : vllCountry.FindRecord(StateManager.Instance.CurrentLocality.CountryId).Index };
         if (selectedLocality == 1)
-            return new int[] { isInterestLocal ? localInterestStateId == -1L ? vllCountry.FindRecord(localInterestCountryId).Index : vllState.FindRecord(localInterestStateId).Index : vllCountry.FindRecord(StateManager.Instance.InterestLocality.CountryId).Index };
+            return new int[] { isLocalInterest ? localInterestStateId == -1L ? vllCountry.FindRecord(localInterestCountryId).Index : vllState.FindRecord(localInterestStateId).Index : vllCountry.FindRecord(StateManager.Instance.InterestLocality.CountryId).Index };
         return new int[] { -1 };
     }
 
@@ -321,8 +323,8 @@ public class ProductFeedAction : MonoBehaviour
 
             PostTypeId = PostType.Product,
             AppUserId = appUserId,
-            CountryId = appUserId != -1 ? -1 : selectedLocality == 1 ? isInterestLocal ? localInterestCountryId : StateManager.Instance.InterestLocality.CountryId : selectedLocality == 0 ? isCurrentLocal ? localCurrentCountryId : StateManager.Instance.CurrentLocality.CountryId : -1,
-            StateId = appUserId != -1 ? -1 : selectedLocality == 1 ? isInterestLocal ? localInterestStateId : StateManager.Instance.InterestLocality.StateId : selectedLocality == 0 ? isCurrentLocal ? localCurrentStateId : StateManager.Instance.CurrentLocality.StateId : -1,
+            CountryId = appUserId != -1 ? -1 : selectedLocality == 1 ? isLocalInterest ? localInterestCountryId : StateManager.Instance.InterestLocality.CountryId : selectedLocality == 0 ? isLocalCurrent ? localCurrentCountryId : StateManager.Instance.CurrentLocality.CountryId : -1,
+            StateId = appUserId != -1 ? -1 : selectedLocality == 1 ? isLocalInterest ? localInterestStateId : StateManager.Instance.InterestLocality.StateId : selectedLocality == 0 ? isLocalCurrent ? localCurrentStateId : StateManager.Instance.CurrentLocality.StateId : -1,
             Status = 1,
 
             ProductTypeIds = typeIds,

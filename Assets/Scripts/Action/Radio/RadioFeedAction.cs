@@ -32,7 +32,11 @@ public class RadioFeedAction : MonoBehaviour
 
     [Title("Locality")]
     [SerializeField]
+    Text lblLocality = null;
+    [SerializeField]
     Text txtLocality = null;
+    [SerializeField]
+    Image imgSelect = null;
     [SerializeField]
     Button btnLocality = null;
     [Space, SerializeField]
@@ -100,8 +104,26 @@ public class RadioFeedAction : MonoBehaviour
 
     public void ResetPosts(bool force)
     {
-        if (txtLocality != null)
-            txtLocality.TextValue = GetLocalityName(false);
+        if (tggFavorite != null)
+        {
+            if (tggFavorite.Value == null)
+                SetAppUserFavorite();
+
+            if (favoriteAppUserId == -1)
+            {
+                lblLocality.TextValue = "Radios de tu tierra en";
+                txtLocality.TextValue = GetLocalityName(false);
+                btnLocality.gameObject.SetActive(true);
+                imgSelect.gameObject.SetActive(true);
+            }
+            else
+            {
+                lblLocality.TextValue = "Radios favoritos de";
+                txtLocality.TextValue = "Todas las localidades";
+                btnLocality.gameObject.SetActive(false);
+                imgSelect.gameObject.SetActive(false);
+            }
+        }
 
         if (!MustReset && !force)
             return;
@@ -133,6 +155,7 @@ public class RadioFeedAction : MonoBehaviour
 
     public void ResetLocal()
     {
+        isLocal = false;
         localCountryId = -1L;
         localStateId = -1L;
     }
@@ -222,8 +245,8 @@ public class RadioFeedAction : MonoBehaviour
 
             PostTypeId = PostType.Radio,
             AppUserId = -1L, // appUserId,
-            CountryId = isLocal ? localCountryId : StateManager.Instance.InterestLocality.CountryId,
-            StateId = isLocal ? localStateId : StateManager.Instance.InterestLocality.StateId,
+            CountryId = favoriteAppUserId != -1 ? -1 : isLocal ? localCountryId : StateManager.Instance.InterestLocality.CountryId,
+            StateId = favoriteAppUserId != -1 ? -1 : isLocal ? localStateId : StateManager.Instance.InterestLocality.StateId,
             Status = 1,
 
             FavoriteAppUserId = favoriteAppUserId,
@@ -356,9 +379,17 @@ public class RadioFeedAction : MonoBehaviour
 
     long favoriteAppUserId = -1;
 
+    private void SetAppUserFavorite()
+    {
+        if (tggFavorite.Value == null)
+            tggFavorite.Value = "0";
+
+        favoriteAppUserId = tggFavorite.Value == "1" ? StateManager.Instance.AppUser.Id : -1;
+    }
+
     public void ApplyAppUserFavorite()
     {
-        favoriteAppUserId = tggFavorite.Value == "1" ? StateManager.Instance.AppUser.Id : -1;
+        SetAppUserFavorite();
 
         ResetPosts(true);
     }

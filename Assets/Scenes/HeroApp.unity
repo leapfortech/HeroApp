@@ -204946,7 +204946,9 @@ MonoBehaviour:
   gobEmptyFeed: {fileID: 329532310}
   gobEmptyFavorite: {fileID: 1612783948}
   smoothReload: 1
+  lblLocality: {fileID: 1830543275}
   txtLocality: {fileID: 1980066787}
+  imgSelect: {fileID: 1091972690}
   btnLocality: {fileID: 417175324}
   cmbLocalCountry: {fileID: 67429085}
   cmbLocalState: {fileID: 966931598}
@@ -350075,6 +350077,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 1094026821316255048, guid: 82dab54e5336f1d4ca787b8742acccd9, type: 3}
   m_PrefabInstance: {fileID: 551061045}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1091972690 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4699198323004612686, guid: 82dab54e5336f1d4ca787b8742acccd9, type: 3}
+  m_PrefabInstance: {fileID: 144812078}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b3da975de4087145b7ca116e150cdb9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1092866540
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -517885,8 +517898,8 @@ MonoBehaviour:
   onStart:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1515162085}
-        m_TargetAssemblyTypeName: TaleFeedAction, Assembly-CSharp
+      - m_Target: {fileID: 570888413}
+        m_TargetAssemblyTypeName: MemoryFeedAction, Assembly-CSharp
         m_MethodName: CreateLoopFeed
         m_Mode: 1
         m_Arguments:
@@ -517897,80 +517910,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1489091689}
-        m_TargetAssemblyTypeName: TaleFeedAction, Assembly-CSharp
-        m_MethodName: CreateLoopFeed
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1945712446}
-        m_TargetAssemblyTypeName: FeedAction, Assembly-CSharp
-        m_MethodName: CreateLoopFeed
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 651386003}
-        m_TargetAssemblyTypeName: RadioFeedAction, Assembly-CSharp
-        m_MethodName: CreateLoopFeed
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 830934783}
-        m_TargetAssemblyTypeName: ProductFeedAction, Assembly-CSharp
-        m_MethodName: CreateLoopFeed
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2006784084}
-        m_TargetAssemblyTypeName: ProductFeedAction, Assembly-CSharp
-        m_MethodName: CreateLoopFeed
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 167106650}
-        m_TargetAssemblyTypeName: HappeningFeedAction, Assembly-CSharp
-        m_MethodName: CreateLoopFeed
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 142433496}
-        m_TargetAssemblyTypeName: HappeningFeedAction, Assembly-CSharp
+      - m_Target: {fileID: 1141449744}
+        m_TargetAssemblyTypeName: MemoryFeedAction, Assembly-CSharp
         m_MethodName: CreateLoopFeed
         m_Mode: 1
         m_Arguments:
@@ -518005,8 +517946,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 570888413}
-        m_TargetAssemblyTypeName: MemoryFeedAction, Assembly-CSharp
+      - m_Target: {fileID: 651386003}
+        m_TargetAssemblyTypeName: RadioFeedAction, Assembly-CSharp
         m_MethodName: CreateLoopFeed
         m_Mode: 1
         m_Arguments:
@@ -518017,8 +517958,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1141449744}
-        m_TargetAssemblyTypeName: MemoryFeedAction, Assembly-CSharp
+      - m_Target: {fileID: 1515162085}
+        m_TargetAssemblyTypeName: TaleFeedAction, Assembly-CSharp
         m_MethodName: CreateLoopFeed
         m_Mode: 1
         m_Arguments:
@@ -518029,8 +517970,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 794995114}
-        m_TargetAssemblyTypeName: FeedCommentAction, Assembly-CSharp
+      - m_Target: {fileID: 1489091689}
+        m_TargetAssemblyTypeName: TaleFeedAction, Assembly-CSharp
         m_MethodName: CreateLoopFeed
         m_Mode: 1
         m_Arguments:
@@ -518041,7 +517982,55 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1333427386}
+      - m_Target: {fileID: 167106650}
+        m_TargetAssemblyTypeName: HappeningFeedAction, Assembly-CSharp
+        m_MethodName: CreateLoopFeed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 142433496}
+        m_TargetAssemblyTypeName: HappeningFeedAction, Assembly-CSharp
+        m_MethodName: CreateLoopFeed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 830934783}
+        m_TargetAssemblyTypeName: ProductFeedAction, Assembly-CSharp
+        m_MethodName: CreateLoopFeed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2006784084}
+        m_TargetAssemblyTypeName: ProductFeedAction, Assembly-CSharp
+        m_MethodName: CreateLoopFeed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 141701708}
         m_TargetAssemblyTypeName: FeedCommentAction, Assembly-CSharp
         m_MethodName: CreateLoopFeed
         m_Mode: 1
@@ -518065,7 +518054,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 141701708}
+      - m_Target: {fileID: 794995114}
         m_TargetAssemblyTypeName: FeedCommentAction, Assembly-CSharp
         m_MethodName: CreateLoopFeed
         m_Mode: 1
@@ -604838,6 +604827,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 1094026821316255048, guid: 664c1bd1574bec34e84216bce78a636c, type: 3}
   m_PrefabInstance: {fileID: 1830543273}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1830543275 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2495643745549166091, guid: 664c1bd1574bec34e84216bce78a636c, type: 3}
+  m_PrefabInstance: {fileID: 1830543273}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0641dc34c0d9d82449419771c28f118f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1831051401
 PrefabInstance:
   m_ObjectHideFlags: 0

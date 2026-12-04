@@ -137,6 +137,7 @@ public class MemoryFeedAction : MonoBehaviour
 
     public void ResetLocal()
     {
+        isLocal = false;
         localCountryId = -1L;
         localStateId = -1L;
     }
