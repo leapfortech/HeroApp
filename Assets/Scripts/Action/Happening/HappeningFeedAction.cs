@@ -34,7 +34,11 @@ public class HappeningFeedAction : MonoBehaviour
 
     [Title("Locality")]
     [SerializeField]
+    Text lblLocality = null;
+    [SerializeField]
     Text txtLocality = null;
+    [SerializeField]
+    Image imgSelect = null;
     [SerializeField]
     Button btnLocality = null;
     [Space, SerializeField]
@@ -98,8 +102,26 @@ public class HappeningFeedAction : MonoBehaviour
 
     public void ResetPosts(bool force)
     {
-        if (txtLocality != null)
-            txtLocality.TextValue = GetLocalityName(false);
+        if (tggFavoriteSelected != null)
+        {
+            if (tggFavoriteSelected.Value == null)
+                SetAppUserFavoriteSelected();
+
+            if (favoriteAppUserId == -1)
+            {
+                lblLocality.TextValue = "Eventos cerca de ti en";
+                txtLocality.TextValue = GetLocalityName(false);
+                btnLocality.gameObject.SetActive(true);
+                imgSelect.gameObject.SetActive(true);
+            }
+            else
+            {
+                lblLocality.TextValue = "Eventos de tu interés de";
+                txtLocality.TextValue = "Todas las localidades";
+                btnLocality.gameObject.SetActive(false);
+                imgSelect.gameObject.SetActive(false);
+            }
+        }
 
         if (!MustReset && !force)
             return;
@@ -218,8 +240,8 @@ public class HappeningFeedAction : MonoBehaviour
 
             PostTypeId = PostType.Happening,
             AppUserId = appUserId,
-            CountryId = appUserId != -1 ? -1 : isLocal ? localCountryId : StateManager.Instance.CurrentLocality.CountryId,
-            StateId = appUserId != -1 ? -1 : isLocal ? localStateId : StateManager.Instance.CurrentLocality.StateId,
+            CountryId = (appUserId != -1 || favoriteAppUserId != -1) ? -1 : isLocal ? localCountryId : StateManager.Instance.CurrentLocality.CountryId,
+            StateId = (appUserId != -1 || favoriteAppUserId != -1)? -1 : isLocal ? localStateId : StateManager.Instance.CurrentLocality.StateId,
             Status = 1,
 
             HappeningTypeIds = typeIds,
@@ -366,9 +388,17 @@ public class HappeningFeedAction : MonoBehaviour
 
     long favoriteAppUserId = -1;
 
+    private void SetAppUserFavoriteSelected()
+    {
+        if (tggFavoriteSelected.Value == null)
+            tggFavoriteSelected.Value = "0";
+
+        favoriteAppUserId = tggFavoriteSelected.Value == "1" ? StateManager.Instance.AppUser.Id : -1;
+    }
+
     public void ApplyAppUserFavoriteSelected()
     {
-        favoriteAppUserId = tggFavoriteSelected.Value == "1" ? StateManager.Instance.AppUser.Id : -1;
+        SetAppUserFavoriteSelected();
 
         ResetPosts(true);
     }
