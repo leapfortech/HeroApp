@@ -36,7 +36,7 @@ public class AppManager : SingletonBehaviour<AppManager>
     [SerializeField, TextArea(2, 4)]
     String accessDeniedError = "Acceso Denegado.";
 
-    Dictionary<String, String> dicAppParams = new Dictionary<String, String>();
+    readonly Dictionary<String, String> dicAppParams = new Dictionary<String, String>();
 
     StartService startService = null;
     StartResponse startResponse = null;
@@ -87,6 +87,12 @@ public class AppManager : SingletonBehaviour<AppManager>
         LaunchLink();
     }
 
+    private void StartLink()
+    {
+        LaunchLink();
+        ContinueStart();
+    }
+
     private void LaunchLink()
     {
         if (startResponse.Link == null)
@@ -112,12 +118,6 @@ public class AppManager : SingletonBehaviour<AppManager>
             return;
         Application.OpenURL(links[0]);
 #endif
-    }
-
-    private void StartLink()
-    {
-        LaunchLink();
-        ContinueStart();
     }
 
     private void ContinueStart()
