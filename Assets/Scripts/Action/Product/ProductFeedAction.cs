@@ -227,9 +227,9 @@ public class ProductFeedAction : MonoBehaviour
     public int[] GetDefaultCountryIndexes()
     {
         if (selectedLocality == 0)
-            return new int[] { isLocalCurrent ? localCurrentStateId == -1L ? vllCountry.FindRecord(localCurrentCountryId).Index : vllState.FindRecord(localCurrentStateId).Index : vllCountry.FindRecord(StateManager.Instance.CurrentLocality.CountryId).Index };
+            return new int[] { (isLocalCurrent && localCurrentCountryId != -1L) ? vllCountry.FindRecord(localCurrentCountryId).Index : vllCountry.FindRecord(StateManager.Instance.CurrentLocality.CountryId).Index };
         if (selectedLocality == 1)
-            return new int[] { isLocalInterest ? localInterestStateId == -1L ? vllCountry.FindRecord(localInterestCountryId).Index : vllState.FindRecord(localInterestStateId).Index : vllCountry.FindRecord(StateManager.Instance.InterestLocality.CountryId).Index };
+            return new int[] { (isLocalInterest && localInterestCountryId != -1L) ? vllCountry.FindRecord(localInterestCountryId).Index : vllCountry.FindRecord(StateManager.Instance.InterestLocality.CountryId).Index };
         return new int[] { -1 };
     }
 
