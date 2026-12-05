@@ -433,7 +433,7 @@ public class TaleFeedAction : MonoBehaviour
         loopValue.SetText(3, $"Originari@ de {taleFeed.InterestLocality}");
         loopValue.SetText(4, $"Vive en {taleFeed.CurrentLocality}");
         loopValue.SetText(5, $"<line-height=70%>{taleFeed.Title}");
-        loopValue.SetText(6, $"<line-height=80%>{(taleFeed.Description.Length > 120 ? taleFeed.Description[0..119] + "..." : taleFeed.Description).Replace("\r", "").Replace("\n\n", " ").Replace('\n', ' ')}");
+        loopValue.SetText(6, $"<line-height=80%>{(taleFeed.Description.Length > 118 ? taleFeed.Description[0..117] + "... <color=#025582><u>Leer más</u> ></color>" : taleFeed.Description).Replace("\r", "").Replace("\n\n", " ").Replace('\n', ' ')}");
 
         for (int i = 0; i < 4; i++)
         {
