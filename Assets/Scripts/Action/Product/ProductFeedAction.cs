@@ -516,8 +516,6 @@ public class ProductFeedAction : MonoBehaviour
     public void ApplyAppUser(bool appUser)
     {
         appUserId = appUser ? StateManager.Instance.AppUser.Id : -1;
-
-        ResetPosts(true);
     }
 
     // Filters
