@@ -2,7 +2,6 @@
 
 using Leap.Core.Tools;
 using Leap.UI.Elements;
-using Leap.UI.Dialog;
 
 using Sirenix.OdinInspector;
 
@@ -26,19 +25,6 @@ public class MultilineChangeAction : MonoBehaviour
         txtRect = imgRect.GetChild(0).GetChild(3).GetComponent<RectTransform>();
         initHeight = imgRect.sizeDelta.y;
     }
-
-    //public void Display()
-    //{
-    //    float deltaY = 0f;
-    //    if (imlText.TextHeight == 0f)
-    //        deltaY = initHeight - imgRect.sizeDelta.y;
-    //    else
-    //        deltaY = imlText.TextHeight - (imgRect.sizeDelta.y + txtRect.sizeDelta.y);
-
-    //    imgRect.sizeDelta = new Vector2(imgRect.sizeDelta.x, imgRect.sizeDelta.y + deltaY);
-
-    //    onImlChanged?.Invoke(deltaY);
-    //}
 
     public void Display()
     {
