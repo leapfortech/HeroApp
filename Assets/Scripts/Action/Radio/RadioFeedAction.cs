@@ -118,7 +118,7 @@ public class RadioFeedAction : MonoBehaviour
             }
             else
             {
-                lblLocality.TextValue = "Radios favoritos de";
+                lblLocality.TextValue = "Radios favoritas de";
                 txtLocality.TextValue = "Todas las localidades";
                 btnLocality.gameObject.SetActive(false);
                 imgSelect.gameObject.SetActive(false);
