@@ -126,6 +126,8 @@ public class PasswordResetAction : MonoBehaviour
 
         accessService = GetComponent<AccessService>();
         precheckService = GetComponent<PrecheckService>();
+
+        tggMethod.Value = "P";
     }
 
     public void Clear()
@@ -176,6 +178,8 @@ public class PasswordResetAction : MonoBehaviour
         long phoneCountryId = -1;
         String phone = null;
 
+        String whatsAppEnabled = AppManager.Instance.GetParamValue("WhatsAppEnabled");
+
         if (tggMethod.Value == "P")
         {
             phoneCountryId = cmbPhoneCountry.GetSelectedId();
@@ -189,7 +193,7 @@ public class PasswordResetAction : MonoBehaviour
             email = ifdEmail.Text;
 
         PasswordRequest request = new PasswordRequest(tggMethod.Value == "P" ? 1 : 2,
-                                                      tggPhoneChannel.Value == "W" ? 1 : 2,
+                                                      whatsAppEnabled == "0" ? 2 : tggPhoneChannel.Value == "W" ? 1 : 2,
                                                       phoneCountryId,
                                                       phone,
                                                       email);
@@ -242,20 +246,42 @@ public class PasswordResetAction : MonoBehaviour
 
         ScreenDialog.Instance.Display();
 
+        String whatsAppEnabled = AppManager.Instance.GetParamValue("WhatsAppEnabled");
+
         switch (tggMethod.Value)
         {
             case "P":
-                switch (tggPhoneChannel.Value)
+                if(whatsAppEnabled == "0")
                 {
-                    case "S":
-                        FirebaseManager.Instance.LoginStartToken(ValidatePhoneSmsCode, null);
-                        break;
+                    FirebaseManager.Instance.LoginStartToken(ValidatePhoneSmsCode, null);
+                }
+                else
+                {
+                    switch (tggPhoneChannel.Value)
+                    {
+                        case "S":
+                            FirebaseManager.Instance.LoginStartToken(ValidatePhoneSmsCode, null);
+                            break;
 
-                    case "W":
-                        FirebaseManager.Instance.LoginStartToken(ValidatePhoneWACode, null);
-                        break;
+                        case "W":
+                            FirebaseManager.Instance.LoginStartToken(ValidatePhoneWACode, null);
+                            break;
+                    }
                 }
                 break;
+
+
+                //switch (tggPhoneChannel.Value)
+                //{
+                //    case "S":
+                //        FirebaseManager.Instance.LoginStartToken(ValidatePhoneSmsCode, null);
+                //        break;
+
+                //    case "W":
+                //        FirebaseManager.Instance.LoginStartToken(ValidatePhoneWACode, null);
+                //        break;
+                //}
+                //break;
 
             case "E":
                 FirebaseManager.Instance.LoginStartToken(ValidateEmailCode, null);

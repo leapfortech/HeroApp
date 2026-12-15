@@ -111,6 +111,8 @@ public class PrecheckAction : MonoBehaviour
             return;
 
         precheckService = GetComponent<PrecheckService>();
+
+        tggMethod.Value = "P";
     }
 
     public void Clear()
