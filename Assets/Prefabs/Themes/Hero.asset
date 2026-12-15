@@ -10887,6 +10887,10 @@ MonoBehaviour:
         - rid: 8897700189317366106
         - rid: 8897700189317366107
         - rid: 8897700189317366108
+        - rid: 8897700352250347925
+        - rid: 8897700352250347926
+        - rid: 8897700352250347927
+        - rid: 8897700352250347928
         DictColors:
           keys:
           - 'BioLogin: Apple: Bkg : Default'
@@ -11590,6 +11594,10 @@ MonoBehaviour:
           - 'Multiline: Paste: Bkg: Disabled'
           - 'Multiline: Paste: Title: Disabled'
           - 'Multiline: Paste: Icon: Disabled'
+          - 'Add: Bkg: Default'
+          - 'AddImg: Bkg: Default'
+          - 'AddImg: Bkg: Pressed'
+          - 'AddImg: Title: Pressed'
           values:
           - rid: 7896456371522240836
           - rid: 7896456371522240837
@@ -12292,6 +12300,10 @@ MonoBehaviour:
           - rid: 8897700189317366106
           - rid: 8897700189317366107
           - rid: 8897700189317366108
+          - rid: 8897700352250347925
+          - rid: 8897700352250347926
+          - rid: 8897700352250347927
+          - rid: 8897700352250347928
         fonts:
         - rid: 7896456371522241478
         - rid: 7896456371522241479
@@ -55968,6 +55980,42 @@ MonoBehaviour:
         Reference: 0
         Value: {fileID: -1834504342, guid: 43339ed8c87496a4cabc4389d1a077c1, type: 3}
         Property: 
+    - rid: 8897700352250347925
+      type: {class: ThemePropertyColor, ns: Leap.UI.Elements, asm: Leap.UI.Elements}
+      data:
+        themeElement:
+          rid: 7896456371487375715
+        Name: 'Add: Bkg: Default'
+        Reference: 0
+        Value: {r: 1, g: 1, b: 1, a: 1}
+        Property: 
+    - rid: 8897700352250347926
+      type: {class: ThemePropertyColor, ns: Leap.UI.Elements, asm: Leap.UI.Elements}
+      data:
+        themeElement:
+          rid: 7896456371487375715
+        Name: 'AddImg: Bkg: Default'
+        Reference: 1
+        Value: {r: 0, g: 0, b: 0, a: 0}
+        Property: 'Dominant: Default'
+    - rid: 8897700352250347927
+      type: {class: ThemePropertyColor, ns: Leap.UI.Elements, asm: Leap.UI.Elements}
+      data:
+        themeElement:
+          rid: 7896456371487375715
+        Name: 'AddImg: Bkg: Pressed'
+        Reference: 1
+        Value: {r: 0, g: 0, b: 0, a: 0}
+        Property: 'Dominant: Obscure'
+    - rid: 8897700352250347928
+      type: {class: ThemePropertyColor, ns: Leap.UI.Elements, asm: Leap.UI.Elements}
+      data:
+        themeElement:
+          rid: 7896456371487375715
+        Name: 'AddImg: Title: Pressed'
+        Reference: 1
+        Value: {r: 0, g: 0, b: 0, a: 0}
+        Property: 'WhiteScale: E'
     - rid: 9045246306593013966
       type: {class: ThemePropertyColor, ns: Leap.UI.Elements, asm: Leap.UI.Elements}
       data:

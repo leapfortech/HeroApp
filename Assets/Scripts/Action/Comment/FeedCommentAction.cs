@@ -30,12 +30,6 @@ public class FeedCommentAction : MonoBehaviour
     [Space, SerializeField]
     FeedCommentConfig[] configs = null;
 
-    //[Title("Debug")]
-    //[SerializeField]
-    //Text txtDebug = null;
-    //[SerializeField]
-    //RectTransform trfOverlay = null;
-
     PostService postService;
     long postId = -1;
     readonly CommentFull emptyCommentFull = new CommentFull();
@@ -63,8 +57,6 @@ public class FeedCommentAction : MonoBehaviour
     {
         int feedCount = chunkCount * 4;
 
-        //valueDates = new String[feedCount];
-
         loopFeed.ClearValues();
         DateTime utcNow = DateTime.UtcNow;
         for (int k = 0; k < feedCount; k++)
@@ -72,8 +64,6 @@ public class FeedCommentAction : MonoBehaviour
             LoopScrollerValue loopValue = new LoopScrollerValue(loopFeed.LoopItems[0].LoopItem, null);
             UpdateValue(emptyCommentFull, loopValue, utcNow);
             loopFeed.AddValue(loopValue);
-
-            //valueDates[k] = "--:--:--:---- : -1";
         }
         loopFeed.ApplyValues();
     }
@@ -81,8 +71,6 @@ public class FeedCommentAction : MonoBehaviour
     public void ResetComments()
     {
         ScreenDialog.Instance.Display();
-
-        //UpdateOverlay(0);
 
         int feedCount = chunkCount * 4;
         DateTime utcNow = DateTime.UtcNow;
@@ -120,11 +108,6 @@ public class FeedCommentAction : MonoBehaviour
 
     public void ApplyComments(CommentFeedResponse response)
     {
-        //if (txtDebug != null)
-        //    for (int i = 0; i < valueDates.Length; i++)
-        //        valueDates[i] = valueDates[i].Replace("<color=red>", "").Replace("</color>", "");
-
-        // Comments
         goEmptyComments.SetActive(response.Total == 0);
         txtCommentCount.TextValue = response.CommentCount.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("es-ES"));
         
@@ -139,7 +122,6 @@ public class FeedCommentAction : MonoBehaviour
             {
                 int k = (startLoopIdx + i) % loopFeed.ValuesCount;
                 UpdateValue(response.CommentFulls[i], loopFeed[k], utcNow);
-                //UpdateDebug(k, response.CommentFulls[i]);
             }
 
             if (resetting)
@@ -148,7 +130,6 @@ public class FeedCommentAction : MonoBehaviour
                 {
                     int k = (startLoopIdx + i) % loopFeed.ValuesCount;
                     UpdateValue(emptyCommentFull, loopFeed[k], utcNow);
-                    //UpdateDebug(k, emptyCommentFull);
                 }
                 Invoke(nameof(ResetSelectedIndex), 1f);
                 resetting = false;
@@ -159,7 +140,6 @@ public class FeedCommentAction : MonoBehaviour
                 {
                     int k = (startLoopIdx + i) % loopFeed.ValuesCount;
                     UpdateValue(emptyCommentFull, loopFeed[k], utcNow);
-                    //UpdateDebug(k, emptyCommentFull);
                 }
             }
         }
@@ -170,20 +150,15 @@ public class FeedCommentAction : MonoBehaviour
             {
                 int k = (startLoopIdx + i) % loopFeed.ValuesCount;
                 UpdateValue(emptyCommentFull, loopFeed[k], utcNow);
-                //UpdateDebug(k, emptyCommentFull);
             }
 
             for (int i = 0; i < response.CommentFulls.Count; i++)
             {
                 int k = (startLoopIdx + n + i) % loopFeed.ValuesCount;
                 UpdateValue(response.CommentFulls[i], loopFeed[k], utcNow);
-                //UpdateDebug(k, response.CommentFulls[i]);
             }
         }
         loopFeed.RefreshVisibleValues();
-
-        //if (txtDebug != null)
-        //    txtDebug.TextValue = String.Join('\n', valueDates);
 
         if (response.Direction == 3 && response.CommentFulls.Count > 0)
             loopFeed.SelectedIndex = (startLoopIdx + chunkCount - response.CommentFulls.Count) % loopFeed.ValuesCount;
@@ -238,21 +213,8 @@ public class FeedCommentAction : MonoBehaviour
     }
 
     // Debug
-    //String[] valueDates;
-
-    //public void UpdateDebug(int k, CommentFull commentFull)
-    //{
-    //    if (commentFull.PublicationDateTime.Year == 1753)
-    //        valueDates[k] = "<color=red>--:--:--:---- : -1</color>";
-    //    else
-    //        valueDates[k] = $"<color=red>{commentFull.PublicationDateTime.ToString("HH:mm:ss:ffff")} : {(commentFull.Message.Length > 12 ? commentFull.Message[0..12] : commentFull.Message)}</color>";
-    //}
 
     public void UpdateOverlay(int idx)
     {
-        //if (trfOverlay == null)
-        //    return;
-
-        //trfOverlay.anchoredPosition = new Vector2(trfOverlay.anchoredPosition.x, -.5f - 22.2f * (idx % loopFeed.ValuesCount));
     }
 }
