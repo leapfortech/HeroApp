@@ -214,7 +214,8 @@ public class RadioDetailAction : MonoBehaviour
         //lstRadioType.GetComponent<RectTransform>().sizeDelta = new Vector2(lstRadioType.GetComponent<RectTransform>().sizeDelta.x, lstHeight);
         //lstRadioLanguage.GetComponent<RectTransform>().sizeDelta = new Vector2(lstRadioLanguage.GetComponent<RectTransform>().sizeDelta.x, lstHeight);
 
-        imgCover.Sprite = radioFull.ImageSprites[0];
+        if ((radioFull.ImageSprites != null) && (radioFull.ImageSprites.Count > 0))
+            imgCover.Sprite = radioFull.ImageSprites[0];
 
         // Actions
         tglFavorite.Checked = radioFull.Favorite != 0;
