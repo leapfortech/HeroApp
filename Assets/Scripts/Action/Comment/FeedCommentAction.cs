@@ -81,7 +81,7 @@ public class FeedCommentAction : MonoBehaviour
         goEmptyComments.SetActive(false);
 
         resetting = true;
-        GetComments(0, new FeedCommentUserData(-1, DateTime.UtcNow), 2);
+        GetComments(0, new FeedCommentUserData(-1, DateTime.MinValue), 2);
     }
 
     public void GetComments(int startLoopIdx, object commentUserData, int direction)

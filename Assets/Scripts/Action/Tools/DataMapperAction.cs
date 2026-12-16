@@ -4,7 +4,6 @@ using UnityEngine;
 using Leap.Data.Collections;
 using Leap.Data.Mapper;
 using Leap.Data.Web;
-using System;
 
 public class DataMapperAction : MonoBehaviour
 {
@@ -17,7 +16,7 @@ public class DataMapperAction : MonoBehaviour
 
     [Space]
     [SerializeField]
-    UnityEngine.Object[] parameters = null;
+    Object[] parameters = null;
 
     public void FillNotifications(LoginAppInfo loginAppInfo)
     {
@@ -34,6 +33,8 @@ public class DataMapperAction : MonoBehaviour
             dataMappers[i].ClearRecords();
             dataMappers[i].PopulateClassArray(notifications);
         }
+
+        ((GameObject)parameters[0]).SetActive(notifications.Length == 0);
     }
 
     public void FillCountryFlagAll()
