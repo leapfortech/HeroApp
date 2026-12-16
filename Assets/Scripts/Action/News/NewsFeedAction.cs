@@ -338,7 +338,7 @@ public class NewsFeedAction : MonoBehaviour
         loopValue.GetSprite(0)?.Destroy();
         loopValue.SetSprite(0, newsFeed.TitleSprite);
         loopValue.SetText(1, $"<line-height=70%>{newsFeed.Title}");
-        loopValue.SetText(2, $"<line-height=80%>{(newsFeed.Description.Length > 120 ? newsFeed.Description[0..119] + "..." : newsFeed.Description).Replace("\r", "").Replace("\n\n", " ").Replace('\n', ' ')}");
+        loopValue.SetText(2, $"<line-height=80%>{(newsFeed.Description.Length > 115 ? newsFeed.Description[0..114] + "... <color=#025582><u>Leer más</u></color>" : newsFeed.Description).Replace("\r", "").Replace("\n\n", " ").Replace('\n', ' ')}");
         loopValue.SetText(3, newsFeed.NewsType);
         loopValue.SetText(4, newsFeed.Alias.Length > 18 ? newsFeed.Alias[0..15] + "..." : newsFeed.Alias);
         loopValue.SetText(5, newsFeed.DateTime.Value.ToString("dd/MM/yyyy", CultureInfo.GetCultureInfo("es-GT")));
